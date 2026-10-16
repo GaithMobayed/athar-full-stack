@@ -1,0 +1,27 @@
+@import "tailwindcss";
+:root {
+  /* Brand Colors */
+  --color-athar-primary: #007C9E;
+  --color-athar-hover: #00B4D8;
+  
+  /* Background Neutrals */
+  --color-athar-white: #FFFFFF;
+
+ 
+ --box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+  --font-tajawal: "Tajawal", sans-serif;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-tajawal);
+  background-color: var(--color-athar-lightGrey);
+  color: var(--color-athar-text-main);
+  /* Smoother font rendering for Arabic */
+  -webkit-font-smoothing: antialiased;
+}
+
