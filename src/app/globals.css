@@ -1,15 +1,26 @@
 @import "tailwindcss";
 :root {
-  /* Brand Colors */
+  /* ── Brand Colors ────────────────────────────────── */
   --color-athar-primary: #007C9E;
-  --color-athar-hover: #00B4D8;
-  
-  /* Background Neutrals */
-  --color-athar-white: #FFFFFF;
+  --color-athar-hover:   #00B4D8;
 
- 
- --box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  /* ── Tint / Surface Colors ───────────────────────── */
+  --color-athar-tint-light: #e0f4f8;   /* pill badge bg, icon hover bg   */
+  --color-athar-tint-mid:   #b8e4ec;   /* card borders, banner borders    */
+  --color-athar-tint-pale:  #f0f9fb;   /* section bg alternate            */
 
+  /* ── Neutrals ────────────────────────────────────── */
+  --color-athar-white:      #FFFFFF;
+  --color-athar-bg:         #F8FAFC;   /* default page background         */
+  --color-athar-text-main:  #0F172A;   /* slate-900 equivalent            */
+  --color-athar-text-body:  #475569;   /* slate-600 equivalent            */
+  --color-athar-text-muted: #94A3B8;   /* slate-400 equivalent            */
+
+  /* ── Footer ──────────────────────────────────────── */
+  --color-athar-footer-bg:  #1E293B;   /* slate-800                       */
+
+  /* ── Misc ────────────────────────────────────────── */
+  --box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   --font-tajawal: "Tajawal", sans-serif;
 }
 
@@ -19,9 +30,20 @@ html {
 
 body {
   font-family: var(--font-tajawal);
-  background-color: var(--color-athar-lightGrey);
+  background-color: var(--color-athar-bg);
   color: var(--color-athar-text-main);
   /* Smoother font rendering for Arabic */
   -webkit-font-smoothing: antialiased;
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float { animation: none; }
+}

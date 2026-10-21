@@ -21,7 +21,10 @@
     "paths": {
       "@/*": ["./src/features/*"],
       "@@/*": ["./src/*"],
-      "@images/*": ["./src/assest/images/*"]
+      "@images/*": ["./src/assest/images/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/models/*": ["./src/models/*"],
+      "@/types/*": ["./src/types/*"]
     }
   },
   "include": [

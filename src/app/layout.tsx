@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Tajawal } from "next/font/google";
 import "./globals.css";
-import Navbar from "@@/components/navbar/Navbar";
-import Footer from "@@/components/footer/Footer";
-import Button from "@@/components/button/Button";
+import QueryProvider from "@@/components/providers/QueryProvider";
+import AuthBootstrap from "@@/components/auth/AuthBootstrap";
 
 const tajawal = Tajawal({
   subsets: ["arabic"],
@@ -17,14 +16,6 @@ export const metadata: Metadata = {
     "فريق عمل خيري يسعى إلى تيسير العلوم الشرعية وتقريبها إلى مختلف فئات المجتمع",
 };
 
-const navLinks = [
-  { label: "الرئيسية", href: "#hero" },
-  { label: "من نحن", href: "#about" },
-  { label: "أعمالنا", href: "#works" },
-  { label: "المعرض", href: "#gallery" },
-  { label: "تواصل معنا", href: "#contact" },
-];
-
 export default function RootLayout({
   children,
 }: {
@@ -33,25 +24,9 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={tajawal.variable}>
       <body className="antialiased flex flex-col min-h-screen">
-        <Navbar>
-          <ul className="hidden text-sm font-medium md:flex md:items-center md:gap-6">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="hover:text-[var(--color-athar-hover)] transition-colors"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Button href="/auth/signin" type="primary">
-            تسجيل الدخول
-          </Button>
-        </Navbar>
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <QueryProvider>
+          <AuthBootstrap>{children}</AuthBootstrap>
+        </QueryProvider>
       </body>
     </html>
   );
