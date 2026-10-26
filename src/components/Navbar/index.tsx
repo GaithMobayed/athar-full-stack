@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import logo from "@@/assests/logo.svg";
 
 type NavbarProps = {
@@ -7,12 +8,11 @@ type NavbarProps = {
 
 export default function Navbar({ children }: NavbarProps) {
   return (
-    <header className="w-full bg-white shadow-sm">
+    <header className="w-full bg-white border-amber-50">
       <nav className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Logo — links to hero section */}
-        <a href="#hero">
+        <Link href="/" aria-label="العودة إلى الصفحة الرئيسية">
           <Image src={logo} alt="شعار أثَر" height={64} priority />
-        </a>
+        </Link>
 
         {/* Hidden on small screens, visible from md up */}
         {children}

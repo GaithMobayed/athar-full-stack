@@ -1,101 +1,90 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import BooksEmptyState from "./components/BooksEmptyState";
-import BooksGrid from "./components/BooksGrid";
+import { useState } from "react";
+import { isAxiosError } from "axios";
+import Alert from "@@/components/ui/alert";
+import BooksEmptyState from "@@/components/books/BooksEmptyState";
+import BooksGrid from "@@/components/books/BooksGrid";
+import BooksSearch from "@@/components/books/BooksSearch";
+import type { Book, BookWriteInput } from "@@/lib/types/book";
 import BooksPageHeader from "./components/BooksPageHeader";
-import BooksSearch from "./components/BooksSearch";
 import BookDetailsDialog from "./components/BookDetailsDialog";
-import CreateBookDialog, {
-  type BookSaveValues,
-} from "./components/CreateBookDialog";
-import { mockBooks, type Book } from "./bookData";
+import CreateBookDialog from "./components/CreateBookDialog";
+import {
+  useAdminBooks,
+  useCreateBook,
+  useDeleteBook,
+  useUpdateBook,
+} from "./hooks/useBooks";
+
+function getErrorMessage(error: unknown): string {
+  if (isAxiosError<{ message?: string }>(error)) {
+    return error.response?.data?.message ?? "تعذر تنفيذ الطلب. حاول مرة أخرى.";
+  }
+  return error instanceof Error ? error.message : "حدث خطأ غير متوقع.";
+}
 
 export default function BooksPage() {
-  const [books, setBooks] = useState<Book[]>(mockBooks);
+  const booksQuery = useAdminBooks();
+  const createBook = useCreateBook();
+  const updateBook = useUpdateBook();
+  const deleteBook = useDeleteBook();
   const [search, setSearch] = useState("");
   const [formBook, setFormBook] = useState<Book | null | undefined>(undefined);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-  const booksRef = useRef(books);
-
-  useEffect(() => {
-    booksRef.current = books;
-  }, [books]);
-
-  useEffect(
-    () => () => {
-      for (const book of booksRef.current) {
-        if (book.coverUrl) URL.revokeObjectURL(book.coverUrl);
-        if (book.pdfUrl) URL.revokeObjectURL(book.pdfUrl);
-      }
-    },
-    [],
-  );
-
+  const [actionError, setActionError] = useState("");
+  const books = booksQuery.data ?? [];
   const filteredBooks = books.filter((book) =>
     book.title
       .toLocaleLowerCase("ar")
       .includes(search.trim().toLocaleLowerCase("ar")),
   );
 
-  const handleSaveBook = (values: BookSaveValues) => {
-    const updatedBook: Book = {
-      id: formBook?.id ?? crypto.randomUUID(),
-      title: values.title,
-      description: values.description,
-      author: values.author,
-      category: values.category || "غير مصنف",
-      coverFileName: values.coverFile?.name ?? formBook?.coverFileName ?? "",
-      pdfFileName: values.pdfFile?.name ?? formBook?.pdfFileName ?? "",
-      pdfSize: values.pdfFile?.size ?? formBook?.pdfSize ?? 0,
-      createdAt: formBook?.createdAt ?? new Date().toISOString(),
-      coverUrl: values.coverFile
-        ? URL.createObjectURL(values.coverFile)
-        : formBook?.coverUrl,
-      pdfUrl: values.pdfFile
-        ? URL.createObjectURL(values.pdfFile)
-        : formBook?.pdfUrl,
-    };
-
+  const handleSaveBook = async (values: BookWriteInput) => {
     if (formBook) {
-      if (values.coverFile && formBook.coverUrl) {
-        URL.revokeObjectURL(formBook.coverUrl);
-      }
-      if (values.pdfFile && formBook.pdfUrl) {
-        URL.revokeObjectURL(formBook.pdfUrl);
-      }
+      await updateBook.mutateAsync({ id: formBook.id, input: values });
+    } else {
+      await createBook.mutateAsync(values);
     }
-    setBooks((current) =>
-      formBook
-        ? current.map((book) => (book.id === formBook.id ? updatedBook : book))
-        : [updatedBook, ...current],
-    );
     setFormBook(undefined);
   };
 
-  const handleDeleteBook = (book: Book) => {
-    const confirmed = window.confirm(`هل تريد حذف كتاب "${book.title}"؟`);
-    if (!confirmed) return;
-
-    if (book.coverUrl) URL.revokeObjectURL(book.coverUrl);
-    if (book.pdfUrl) URL.revokeObjectURL(book.pdfUrl);
-    setBooks((current) => current.filter((item) => item.id !== book.id));
-    setSelectedBook(null);
+  const handleDeleteBook = async (book: Book) => {
+    if (!window.confirm(`هل تريد حذف كتاب "${book.title}"؟`)) return;
+    setActionError("");
+    try {
+      await deleteBook.mutateAsync(book.id);
+      setSelectedBook(null);
+    } catch (error) {
+      setActionError(getErrorMessage(error));
+    }
   };
 
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       <BooksPageHeader onAddBook={() => setFormBook(null)} />
-      <BooksSearch
-        count={filteredBooks.length}
-        search={search}
-        onSearchChange={setSearch}
-      />
-
-      {filteredBooks.length > 0 ? (
-        <BooksGrid books={filteredBooks} onSelectBook={setSelectedBook} />
+      {actionError && <Alert type="error" message={actionError} />}
+      {booksQuery.isError && (
+        <Alert type="error" message={getErrorMessage(booksQuery.error)} />
+      )}
+      {booksQuery.isLoading ? (
+        <p className="py-12 text-center text-sm text-muted" role="status">
+          جارٍ تحميل الكتب…
+        </p>
       ) : (
-        <BooksEmptyState hasBooks={books.length > 0} />
+        <>
+          <BooksSearch
+            count={filteredBooks.length}
+            search={search}
+            onSearchChange={setSearch}
+          />
+
+          {filteredBooks.length > 0 ? (
+            <BooksGrid books={filteredBooks} onSelectBook={setSelectedBook} />
+          ) : (
+            <BooksEmptyState hasBooks={books.length > 0} />
+          )}
+        </>
       )}
 
       {formBook !== undefined && (
@@ -103,6 +92,7 @@ export default function BooksPage() {
           book={formBook ?? undefined}
           onClose={() => setFormBook(undefined)}
           onSave={handleSaveBook}
+          isSaving={createBook.isPending || updateBook.isPending}
           key={formBook?.id ?? "new-book"}
         />
       )}
@@ -111,7 +101,9 @@ export default function BooksPage() {
         <BookDetailsDialog
           book={selectedBook}
           onClose={() => setSelectedBook(null)}
-          onDelete={() => handleDeleteBook(selectedBook)}
+          onDelete={() => void handleDeleteBook(selectedBook)}
+          isDeleting={deleteBook.isPending}
+          deleteError={actionError}
           onEdit={() => {
             setSelectedBook(null);
             setFormBook(selectedBook);

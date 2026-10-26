@@ -1,5 +1,3 @@
-"use client";
-
 import Input from "@@/components/ui/input";
 
 interface BooksSearchProps {
@@ -22,8 +20,8 @@ export default function BooksSearch({
         <Input
           id="book-search"
           type="search"
-          label="ابحث باسم الكتاب"
-          placeholder="اكتب اسم الكتاب..."
+          label="ابحث باسم الكتاب أو المؤلف"
+          placeholder="اكتب اسم الكتاب أو المؤلف..."
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
         />

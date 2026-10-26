@@ -1,7 +1,7 @@
 "use client";
 
 import BookCard from "@@/components/BookCard";
-import type { Book } from "../bookData";
+import type { Book } from "@@/lib/types/book";
 
 interface BooksGridProps {
   books: Book[];
@@ -20,7 +20,7 @@ export default function BooksGrid({ books, onSelectBook }: BooksGridProps) {
             <BookCard
               title={book.title}
               author={book.author}
-              coverImage={book.coverUrl}
+              coverImage={book.coverUrl ?? undefined}
               onClick={() => onSelectBook(book)}
             />
           </div>

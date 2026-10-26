@@ -18,9 +18,6 @@ export default function BooksPageHeader({
         <p className="mt-2 text-sm leading-relaxed text-body">
           استعرض الكتب وأدر ملفاتها ومعلوماتها.
         </p>
-        <p className="mt-1 text-xs text-muted">
-          بيانات تجريبية للعرض فقط؛ لا يتم حفظ التغييرات بعد مغادرة الصفحة.
-        </p>
       </div>
       <Button
         type="button"

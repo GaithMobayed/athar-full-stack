@@ -8,38 +8,30 @@ import {
 } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { isAxiosError } from "axios";
 import { X } from "lucide-react";
 import Button from "@@/components/ui/button";
 import Alert from "@@/components/ui/alert";
 import Input from "@@/components/ui/input";
 import { BookCover } from "@@/components/BookCard";
-import type { Book } from "../bookData";
-
-const bookFormSchema = z.object({
-  title: z.string().trim().min(1, "اسم الكتاب مطلوب").max(200),
-  description: z.string().trim().max(10000),
-  author: z.string().trim().min(1, "اسم المؤلف مطلوب").max(120),
-  category: z.string().trim().max(100),
-});
-
-export type BookFormValues = z.infer<typeof bookFormSchema>;
-
-export interface BookSaveValues extends BookFormValues {
-  pdfFile?: File;
-  coverFile?: File;
-}
+import type { Book, BookWriteInput } from "@@/lib/types/book";
+import {
+  bookFieldsSchema,
+  type BookFieldsInput,
+} from "@@/lib/validations/books";
 
 interface CreateBookDialogProps {
   book?: Book;
   onClose: () => void;
-  onSave: (values: BookSaveValues) => void;
+  onSave: (values: BookWriteInput) => Promise<void>;
+  isSaving: boolean;
 }
 
 export default function CreateBookDialog({
   book,
   onClose,
   onSave,
+  isSaving,
 }: CreateBookDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [pdfFile, setPdfFile] = useState<File | undefined>();
@@ -52,8 +44,8 @@ export default function CreateBookDialog({
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<BookFormValues>({
-    resolver: zodResolver(bookFormSchema),
+  } = useForm<BookFieldsInput>({
+    resolver: zodResolver(bookFieldsSchema),
     defaultValues: {
       title: book?.title ?? "",
       description: book?.description ?? "",
@@ -94,7 +86,11 @@ export default function CreateBookDialog({
     setValidationError("");
   };
 
-  const onValid = (fields: BookFormValues) => {
+  const onValid = async (fields: BookFieldsInput) => {
+    if (!isEditing && !pdfFile) {
+      setValidationError("ملف الكتاب بصيغة PDF مطلوب.");
+      return;
+    }
     if (pdfFile && pdfFile.type !== "application/pdf") {
       setValidationError("يجب أن يكون ملف الكتاب بصيغة PDF.");
       return;
@@ -116,14 +112,21 @@ export default function CreateBookDialog({
     }
 
     setValidationError("");
-    onSave({
-      ...fields,
-      ...(pdfFile ? { pdfFile } : {}),
-      ...(coverFile ? { coverFile } : {}),
-    });
+    try {
+      await onSave({
+        ...fields,
+        ...(pdfFile ? { pdfFile } : {}),
+        ...(coverFile ? { coverFile } : {}),
+      });
+    } catch (error) {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+      setValidationError(message ?? "تعذر حفظ بيانات الكتاب. حاول مرة أخرى.");
+    }
   };
 
-  const coverImage = coverPreview ?? book?.coverUrl;
+  const coverImage = coverPreview ?? book?.coverUrl ?? undefined;
 
   const handleDialogClose = () => {
     if (!dialogRef.current?.open) onClose();
@@ -240,6 +243,7 @@ export default function CreateBookDialog({
               id="book-pdf"
               name="pdf"
               type="file"
+              required={!isEditing}
               accept="application/pdf,.pdf"
               onChange={(event) => {
                 setPdfFile(event.target.files?.[0]);
@@ -251,7 +255,7 @@ export default function CreateBookDialog({
               {pdfFile?.name ??
                 (isEditing
                   ? book?.pdfFileName || "ملف اختياري"
-                  : "ملف اختياري، بحد أقصى 50 ميجابايت")}
+                  : "مطلوب، بحد أقصى 50 ميجابايت")}
             </p>
           </div>
           <div>
@@ -303,7 +307,7 @@ export default function CreateBookDialog({
           >
             إلغاء
           </Button>
-          <Button type="submit" size="md">
+          <Button type="submit" size="md" loading={isSaving}>
             {isEditing ? "حفظ التعديلات" : "إضافة الكتاب"}
           </Button>
         </div>

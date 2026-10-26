@@ -3,12 +3,10 @@ import Button from "@@/components/ui/button";
 import { ArrowLeft } from "./sectionParts";
 import { useRouter } from "next/navigation";
 
-interface CallToActionsButtonsProps {}
-
-export default function CallToActionsButtons(props: CallToActionsButtonsProps) {
+export default function CallToActionsButtons() {
   const router = useRouter();
-  const moveToLogin = () => router.push("./login");
-  const moveToGallery = () => router.push("./gallery");
+  const moveToLogin = () => router.push("/login");
+  const moveToGallery = () => router.push("/books");
   return (
     <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
       {/* Primary Button */}

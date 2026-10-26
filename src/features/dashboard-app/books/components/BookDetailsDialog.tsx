@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Download, Pencil, Trash2, X } from "lucide-react";
 import Button from "@@/components/ui/button";
+import Alert from "@@/components/ui/alert";
 import { BookCover } from "@@/components/BookCard";
 import type { Book } from "../bookData";
 
@@ -11,6 +12,8 @@ interface BookDetailsDialogProps {
   onClose: () => void;
   onDelete: () => void;
   onEdit: () => void;
+  isDeleting: boolean;
+  deleteError: string;
 }
 
 function formatFileSize(bytes: number): string {
@@ -29,6 +32,8 @@ export default function BookDetailsDialog({
   onClose,
   onDelete,
   onEdit,
+  isDeleting,
+  deleteError,
 }: BookDetailsDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -56,7 +61,7 @@ export default function BookDetailsDialog({
     },
     { label: "ملف الكتاب", value: book.pdfFileName || "غير مرفق" },
   ];
-  const coverImage = book.coverUrl;
+  const coverImage = book.coverUrl ?? undefined;
   const handleDialogClose = () => {
     if (!dialogRef.current?.open) onClose();
   };
@@ -131,12 +136,19 @@ export default function BookDetailsDialog({
         </div>
       </div>
 
+      {deleteError && (
+        <div className="px-5 sm:px-7">
+          <Alert type="error" message={deleteError} />
+        </div>
+      )}
+
       <div className="flex flex-col-reverse gap-3 border-t border-line px-5 py-4 sm:flex-row sm:justify-between sm:px-7">
         <Button
           type="button"
           variant="danger"
           size="sm"
           onClick={onDelete}
+          loading={isDeleting}
         >
           <Trash2 aria-hidden="true" className="h-4 w-4" />
           حذف الكتاب
