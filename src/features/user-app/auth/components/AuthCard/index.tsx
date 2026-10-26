@@ -21,7 +21,7 @@ export default function AuthCard({
   children,
 }: AuthCardProps) {
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-[#edf9fc] overflow-hidden px-4 py-12">
+    <div className="relative min-h-screen flex items-center justify-center bg-brand-surface overflow-hidden px-4 py-12">
       {/* ── Background glows ─────────────────────────────────────────── */}
       <div
         aria-hidden

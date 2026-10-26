@@ -10,12 +10,13 @@ export function useAdminLogin() {
   const { setSession, rememberEmail } = useAuthStore();
 
   return useMutation({
-    mutationFn: (credentials: LoginCredentials) => authApi.adminLogin(credentials),
+    mutationFn: (credentials: LoginCredentials) =>
+      authApi.adminLogin(credentials),
 
     onSuccess: ({ data }) => {
       setSession(data.accessToken, data.user);
       rememberEmail(data.user.email);
-      router.push("/dashboard/overview");
+      router.replace("/dashboard/overview");
       router.refresh();
     },
   });

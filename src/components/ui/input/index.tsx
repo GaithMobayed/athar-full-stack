@@ -61,11 +61,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-700"
+          className="text-sm font-medium text-ink"
           >
             {label}
             {props.required && (
-              <span className="mr-1 text-red-500" aria-hidden="true">
+              <span className="mr-1 text-danger" aria-hidden="true">
                 *
               </span>
             )}
@@ -78,14 +78,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             type={resolvedType}
             className={[
-              "w-full rounded-lg border px-3 py-2.5 text-sm text-gray-900",
-              "placeholder:text-gray-400 outline-none transition-colors duration-150",
-              "focus:border-cyan-600 focus:ring-2 focus:ring-cyan-600/20",
-              "disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500",
+              "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink",
+              "placeholder:text-muted outline-none transition-colors duration-150",
+              "focus:border-brand focus:ring-2 focus:ring-brand/20",
+              "disabled:cursor-not-allowed disabled:bg-canvas disabled:text-muted",
               isPassword ? "pl-10" : "",
               error
-                ? "border-red-400 focus:border-red-500 focus:ring-red-500/20"
-                : "border-gray-300",
+                ? "border-danger focus:border-danger focus:ring-danger/20"
+                : "",
               className,
             ]
               .filter(Boolean)
@@ -109,8 +109,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                 showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
               }
               className={[
-                "absolute inset-y-0 flex items-center px-3 text-gray-400",
-                "hover:text-gray-600 focus:outline-none focus-visible:text-cyan-600",
+                "absolute inset-y-0 flex items-center px-3 text-muted",
+                "hover:text-body focus:outline-none focus-visible:text-brand",
                 // RTL: toggle sits on the left side
                 "left-0",
               ].join(" ")}
@@ -124,14 +124,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {error && (
           <p
             id={`${inputId}-error`}
-            className="text-xs text-red-600"
+            className="text-xs text-danger"
             role="alert"
           >
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={`${inputId}-helper`} className="text-xs text-gray-500">
+          <p id={`${inputId}-helper`} className="text-xs text-body">
             {helperText}
           </p>
         )}

@@ -6,10 +6,10 @@ import { useAuthStore } from "@/lib/store/authStore";
 
 function Spinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50">
+    <div className="flex min-h-screen items-center justify-center bg-canvas">
       <div className="flex flex-col items-center gap-4">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
-        <p className="text-sm text-gray-500 font-medium">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand border-t-transparent" />
+        <p className="text-sm text-body font-medium">
           جارٍ التحقق من الصلاحيات…
         </p>
       </div>

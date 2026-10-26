@@ -1,6 +1,10 @@
 "use client";
 
-import { useAdmins } from "../hooks/useAdmins";
+import { isAxiosError } from "axios";
+import { Trash2 } from "lucide-react";
+import Alert from "@@/components/ui/alert";
+import { useAuthStore } from "@/lib/store/authStore";
+import { useAdmins, useDeleteAdmin } from "../hooks/useAdmins";
 import type { AdminUser } from "../api/adminApi";
 
 function formatDate(iso: string) {
@@ -13,18 +17,39 @@ function formatDate(iso: string) {
 
 export default function AdminsTable() {
   const { data: admins, isLoading, isError } = useAdmins();
+  const currentAdminId = useAuthStore((state) => state.user?.id);
+  const {
+    mutate: deleteAdmin,
+    variables: deletingAdminId,
+    isPending,
+    error: deleteError,
+  } = useDeleteAdmin();
+
+  const deleteErrorMessage = isAxiosError<{ message?: string }>(deleteError)
+    ? deleteError.response?.data?.message
+    : undefined;
+
+  const handleDelete = (admin: AdminUser) => {
+    if (
+      window.confirm(
+        `هل أنت متأكد من حذف حساب المشرف "${admin.name}"؟ لا يمكن التراجع عن هذا الإجراء.`,
+      )
+    ) {
+      deleteAdmin(admin.id);
+    }
+  };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand border-t-transparent" />
       </div>
     );
   }
 
   if (isError) {
     return (
-      <p className="py-8 text-center text-sm text-red-500">
+      <p className="py-8 text-center text-sm text-danger">
         حدث خطأ أثناء تحميل قائمة المشرفين
       </p>
     );
@@ -32,34 +57,65 @@ export default function AdminsTable() {
 
   if (!admins?.length) {
     return (
-      <p className="py-8 text-center text-sm text-gray-400">
+      <p className="py-8 text-center text-sm text-muted">
         لا يوجد مشرفون حتى الآن
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200">
-      <table className="min-w-full divide-y divide-gray-200 text-sm">
-        <thead className="bg-gray-50 text-gray-600">
-          <tr>
-            <th className="px-4 py-3 text-right font-semibold">الاسم</th>
-            <th className="px-4 py-3 text-right font-semibold">البريد الإلكتروني</th>
-            <th className="px-4 py-3 text-right font-semibold">تاريخ الإنشاء</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-100 bg-white">
-          {admins.map((admin: AdminUser) => (
-            <tr key={admin.id} className="hover:bg-gray-50 transition-colors">
-              <td className="px-4 py-3 font-medium text-gray-800">{admin.name}</td>
-              <td className="px-4 py-3 text-gray-500" dir="ltr">{admin.email}</td>
-              <td className="px-4 py-3 text-gray-400">
-                {admin.createdAt ? formatDate(admin.createdAt) : "—"}
-              </td>
+    <div className="space-y-3">
+      {deleteError && (
+        <Alert
+          type="error"
+          message={deleteErrorMessage ?? "حدث خطأ أثناء حذف المشرف"}
+        />
+      )}
+      <div className="overflow-x-auto rounded-xl border border-line">
+        <table className="min-w-full divide-y divide-line text-sm">
+          <thead className="bg-canvas text-body">
+            <tr>
+              <th className="px-4 py-3 text-right font-semibold">الاسم</th>
+              <th className="px-4 py-3 text-right font-semibold">البريد الإلكتروني</th>
+              <th className="px-4 py-3 text-right font-semibold">تاريخ الإنشاء</th>
+              <th className="px-4 py-3 text-right font-semibold">الإجراء</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-line bg-surface">
+            {admins.map((admin: AdminUser) => {
+              const isCurrentAdmin = admin.id === currentAdminId;
+              const isDeleting = isPending && deletingAdminId === admin.id;
+
+              return (
+                <tr key={admin.id} className="transition-colors hover:bg-brand-surface">
+                  <td className="px-4 py-3 font-medium text-ink">{admin.name}</td>
+                  <td className="px-4 py-3 text-body" dir="rtl">{admin.email}</td>
+                  <td className="px-4 py-3 text-muted">
+                    {admin.createdAt ? formatDate(admin.createdAt) : "—"}
+                  </td>
+                  <td className="px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(admin)}
+                      disabled={isCurrentAdmin || isPending}
+                      title={
+                        isCurrentAdmin
+                          ? "لا يمكنك حذف حسابك"
+                          : "حذف المشرف"
+                      }
+                      aria-label={`حذف المشرف ${admin.name}`}
+                      className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-danger transition-colors hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Trash2 aria-hidden="true" className="h-4 w-4" />
+                      {isDeleting ? "جارٍ الحذف…" : "حذف"}
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -13,8 +13,8 @@ export default function AdminsPage() {
       {/* ── Page header ────────────────────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-gray-800">إدارة المشرفين</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-extrabold text-ink">إدارة المشرفين</h1>
+          <p className="mt-1 text-sm text-body">
             عرض وإضافة حسابات المشرفين في المنصة
           </p>
         </div>
@@ -25,8 +25,8 @@ export default function AdminsPage() {
             "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold",
             "transition-colors duration-150",
             showForm
-              ? "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              : "bg-emerald-700 text-white hover:bg-emerald-800",
+              ? "bg-canvas text-body hover:bg-line"
+              : "bg-brand text-white hover:bg-brand-hover",
           ].join(" ")}
         >
           {showForm ? (
@@ -43,8 +43,8 @@ export default function AdminsPage() {
 
       {/* ── Create form (collapsible) ───────────────────────────────── */}
       {showForm && (
-        <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-6 shadow-sm">
-          <h2 className="mb-5 text-base font-bold text-gray-700">
+        <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-card">
+          <h2 className="mb-5 text-base font-bold text-ink">
             إنشاء حساب مشرف جديد
           </h2>
           <div className="max-w-md">
@@ -55,7 +55,7 @@ export default function AdminsPage() {
 
       {/* ── Admins table ────────────────────────────────────────────── */}
       <section>
-        <h2 className="mb-4 text-base font-bold text-gray-700">المشرفون الحاليون</h2>
+        <h2 className="mb-4 text-base font-bold text-ink">المشرفون الحاليون</h2>
         <AdminsTable />
       </section>
     </div>

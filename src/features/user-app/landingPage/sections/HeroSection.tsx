@@ -1,7 +1,6 @@
 import Image from "next/image";
 import SectionContainer from "@@/components/ui/sectionContainer";
-import Button from "@@/components/ui/button";
-import heroImage from "@@/assests/images/hero/Peaceful Qur’an Study Circle in Mosque.png";
+import heroImage from "@@/assests/images/hero/quaran-halaqa.webp";
 import logo from "@@/assests/logo.svg";
 import { Underline, IslamicPattern } from "../components/sectionParts";
 import {
@@ -15,7 +14,7 @@ export default function HeroSection() {
   return (
     <SectionContainer
       id="hero"
-      className="bg-[#edf9fc] relative overflow-hidden min-h-[calc(100vh-80px)] flex items-center py-12 lg:py-16"
+      className="bg-brand-surface relative overflow-hidden min-h-[calc(100vh-80px)] flex items-center py-12 lg:py-16"
     >
       {/* ── Background: soft glows + faded pattern ───────────────────── */}
       <div

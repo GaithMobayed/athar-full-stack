@@ -1,27 +1,66 @@
 @import "tailwindcss";
+
 :root {
-  /* ── Brand Colors ────────────────────────────────── */
-  --color-athar-primary: #007C9E;
-  --color-athar-hover:   #00B4D8;
+  --athar-brand: #007c9e;
+  --athar-brand-hover: #006b87;
+  --athar-brand-strong: #00566d;
+  --athar-brand-subtle: #e0f4f8;
+  --athar-brand-border: #b8e4ec;
+  --athar-brand-surface: #f0f9fb;
 
-  /* ── Tint / Surface Colors ───────────────────────── */
-  --color-athar-tint-light: #e0f4f8;   /* pill badge bg, icon hover bg   */
-  --color-athar-tint-mid:   #b8e4ec;   /* card borders, banner borders    */
-  --color-athar-tint-pale:  #f0f9fb;   /* section bg alternate            */
+  --athar-canvas: #f8fafc;
+  --athar-surface: #ffffff;
+  --athar-ink: #0f172a;
+  --athar-body: #475569;
+  --athar-muted: #64748b;
+  --athar-line: #e2e8f0;
+  --athar-footer: #1e293b;
 
-  /* ── Neutrals ────────────────────────────────────── */
-  --color-athar-white:      #FFFFFF;
-  --color-athar-bg:         #F8FAFC;   /* default page background         */
-  --color-athar-text-main:  #0F172A;   /* slate-900 equivalent            */
-  --color-athar-text-body:  #475569;   /* slate-600 equivalent            */
-  --color-athar-text-muted: #94A3B8;   /* slate-400 equivalent            */
+  --athar-danger: #dc2626;
+  --athar-success: #047857;
+  --athar-warning: #b45309;
+  --athar-info: #0369a1;
 
-  /* ── Footer ──────────────────────────────────────── */
-  --color-athar-footer-bg:  #1E293B;   /* slate-800                       */
+  --color-athar-primary: var(--athar-brand);
+  --color-athar-hover: var(--athar-brand-hover);
+  --color-athar-tint-light: var(--athar-brand-subtle);
+  --color-athar-tint-mid: var(--athar-brand-border);
+  --color-athar-tint-pale: var(--athar-brand-surface);
+  --color-athar-white: var(--athar-surface);
+  --color-athar-bg: var(--athar-canvas);
+  --color-athar-text-main: var(--athar-ink);
+  --color-athar-text-body: var(--athar-body);
+  --color-athar-text-muted: #64748b;
+  --color-athar-footer-bg: var(--athar-footer);
 
-  /* ── Misc ────────────────────────────────────────── */
-  --box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  --athar-shadow-card: 0 1px 3px rgb(15 23 42 / 0.08);
+  --athar-shadow-raised: 0 12px 32px rgb(15 23 42 / 0.12);
   --font-tajawal: "Tajawal", sans-serif;
+}
+
+@theme inline {
+  --color-brand: var(--athar-brand);
+  --color-brand-hover: var(--athar-brand-hover);
+  --color-brand-strong: var(--athar-brand-strong);
+  --color-brand-subtle: var(--athar-brand-subtle);
+  --color-brand-border: var(--athar-brand-border);
+  --color-brand-surface: var(--athar-brand-surface);
+
+  --color-canvas: var(--athar-canvas);
+  --color-surface: var(--athar-surface);
+  --color-ink: var(--athar-ink);
+  --color-body: var(--athar-body);
+  --color-muted: var(--athar-muted);
+  --color-line: var(--athar-line);
+  --color-footer: var(--athar-footer);
+
+  --color-danger: var(--athar-danger);
+  --color-success: var(--athar-success);
+  --color-warning: var(--athar-warning);
+  --color-info: var(--athar-info);
+
+  --shadow-card: var(--athar-shadow-card);
+  --shadow-raised: var(--athar-shadow-raised);
 }
 
 html {
@@ -30,20 +69,30 @@ html {
 
 body {
   font-family: var(--font-tajawal);
-  background-color: var(--color-athar-bg);
-  color: var(--color-athar-text-main);
-  /* Smoother font rendering for Arabic */
+  background-color: var(--athar-canvas);
+  color: var(--athar-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--athar-brand-subtle);
+  color: var(--athar-brand-strong);
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-8px); }
 }
+
 .animate-float {
   animation: float 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float { animation: none; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

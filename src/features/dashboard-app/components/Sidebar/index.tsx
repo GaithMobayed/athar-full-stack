@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BookOpen, BookText, ChartNoAxesColumn, LogOut, QrCode, Users } from "lucide-react";
+import Button from "@@/components/ui/button";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useLogout } from "@/user-app/auth/hooks/useLogout";
 
@@ -10,14 +12,15 @@ import { useLogout } from "@/user-app/auth/hooks/useLogout";
 interface NavItem {
   label: string;
   href: string;
-  icon: string;
+  icon: typeof ChartNoAxesColumn;
 }
 
 const navItems: NavItem[] = [
-  { label: "الإحصائيات", href: "/dashboard/overview", icon: "📊" },
-  { label: "الكتب", href: "/dashboard/books", icon: "📚" },
-  { label: "السلاسل", href: "/dashboard/series", icon: "📖" },
-  { label: "المشرفون", href: "/dashboard/admins", icon: "👤" },
+  { label: "الإحصائيات", href: "/dashboard/overview", icon: ChartNoAxesColumn },
+  { label: "الكتب", href: "/dashboard/books", icon: BookOpen },
+  { label: "السلاسل", href: "/dashboard/series", icon: BookText },
+  { label: "المشرفون", href: "/dashboard/admins", icon: Users },
+  { label: "فيديوهات QR", href: "/dashboard/qr-videos", icon: QrCode },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -28,19 +31,19 @@ export default function Sidebar() {
   const { mutate: logout, isPending } = useLogout();
 
   return (
-    <aside className="flex h-full w-64 flex-col border-l border-gray-200 bg-white">
+    <aside className="flex w-full shrink-0 flex-col border-b border-line bg-surface lg:h-full lg:w-64 lg:border-b-0 lg:border-l">
       {/* Brand */}
-      <div className="flex h-16 items-center border-b border-gray-200 px-6">
-        <span className="text-2xl font-bold text-emerald-800">أثر</span>
-        <span className="mr-2 text-xs text-gray-400">لوحة التحكم</span>
+      <div className="flex h-16 shrink-0 items-center border-b border-line px-6">
+        <span className="text-2xl font-bold text-brand-strong">أثر</span>
+        <span className="mr-2 text-xs text-muted">لوحة التحكم</span>
       </div>
 
       {/* Navigation */}
       <nav
-        className="flex-1 overflow-y-auto px-3 py-4"
+        className="overflow-x-auto px-3 py-3 lg:flex-1 lg:overflow-y-auto lg:overflow-x-hidden lg:py-4"
         aria-label="القائمة الرئيسية"
       >
-        <ul className="space-y-1" role="list">
+        <ul className="flex min-w-max gap-1 lg:min-w-0 lg:flex-col" role="list">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href || pathname.startsWith(item.href + "/");
@@ -49,14 +52,14 @@ export default function Sidebar() {
                 <Link
                   href={item.href}
                   className={[
-                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
+                      ? "bg-brand-subtle text-brand-strong"
+                      : "text-body hover:bg-canvas hover:text-ink",
                   ].join(" ")}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <span aria-hidden="true">{item.icon}</span>
+                  <item.icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   {item.label}
                 </Link>
               </li>
@@ -66,24 +69,27 @@ export default function Sidebar() {
       </nav>
 
       {/* User info + sign out */}
-      <div className="border-t border-gray-200 p-4">
-        <div className="mb-3 px-1">
-          <p className="truncate text-sm font-medium text-gray-800">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line p-3 lg:block lg:p-4">
+        <div className="min-w-0 px-1 lg:mb-3">
+          <p className="truncate text-sm font-medium text-ink">
             {user?.name ?? "مشرف"}
           </p>
-          <p className="truncate text-xs text-gray-400">{user?.email}</p>
-          <span className="mt-1 inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+          <p className="hidden truncate text-xs text-muted lg:block">{user?.email}</p>
+          <span className="hidden mt-1 rounded-full bg-brand-subtle px-2 py-0.5 text-xs font-medium text-brand-strong lg:inline-block">
             مشرف
           </span>
         </div>
-        <button
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
           onClick={() => logout()}
           disabled={isPending}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors disabled:opacity-50"
+          className="shrink-0 justify-start lg:w-full"
         >
-          <span aria-hidden="true">🚪</span>
+          <LogOut aria-hidden="true" className="h-4 w-4" />
           {isPending ? "جارٍ تسجيل الخروج…" : "تسجيل الخروج"}
-        </button>
+        </Button>
       </div>
     </aside>
   );

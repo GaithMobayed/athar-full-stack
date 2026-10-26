@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   verifyTokenEdge,
   extractBearerTokenEdge,
-} from "./lib/auth/edge-tokens";
+} from "./server/auth/edge-tokens";
 
 /**
  * Next.js Edge Middleware
@@ -16,7 +16,6 @@ import {
  *
  * - /api/admin/* → always verified + admin-role enforced here (no client fallback).
  *
- * - /api/books/download/* → valid token required (any role).
  *
  * Token source: Authorization: Bearer <token>  OR  "accessToken" cookie.
  * Identity headers forwarded: x-user-id, x-user-role, x-user-email.
@@ -26,13 +25,12 @@ export async function middleware(req: NextRequest) {
 
   const isAdminPage = pathname.startsWith("/dashboard");
   const isAdminApi = pathname.startsWith("/api/admin");
-  const isUserApi = pathname.startsWith("/api/books/download");
 
   // Page routes: let them pass — AdminGuard handles auth on the client.
   if (isAdminPage) return NextResponse.next();
 
   // Nothing to protect beyond this point for other routes.
-  if (!isAdminApi && !isUserApi) return NextResponse.next();
+  if (!isAdminApi) return NextResponse.next();
 
   // ── Extract token ──────────────────────────────────────────────────────────
   const authHeader = req.headers.get("authorization");
@@ -94,6 +92,5 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/api/admin/:path*",
-    "/api/books/download/:path*",
   ],
 };

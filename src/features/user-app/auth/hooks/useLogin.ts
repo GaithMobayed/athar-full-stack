@@ -6,7 +6,7 @@ import { authApi, LoginCredentials } from "../api/authApi";
 import { useAuthStore } from "@/lib/store/authStore";
 
 export function useLogin() {
-  const router       = useRouter();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { setSession, rememberEmail } = useAuthStore();
 
@@ -19,7 +19,7 @@ export function useLogin() {
 
       // Redirect to callbackUrl or home
       const callbackUrl = searchParams.get("callbackUrl") ?? "/";
-      router.push(callbackUrl);
+      router.replace(callbackUrl);
       router.refresh();
     },
   });

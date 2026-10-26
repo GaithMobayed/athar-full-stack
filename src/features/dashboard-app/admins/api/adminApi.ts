@@ -23,6 +23,11 @@ export interface CreateAdminInput {
   password: string;
 }
 
+export interface DeleteAdminResponse {
+  success: boolean;
+  data: { id: string };
+}
+
 // ─── API object ───────────────────────────────────────────────────────────────
 
 export const adminApi = {
@@ -33,4 +38,9 @@ export const adminApi = {
   /** POST /api/admin/users */
   createAdmin: (input: CreateAdminInput) =>
     http.post<CreateAdminResponse>("/admin/users", input).then((r) => r.data),
+
+  /** DELETE /api/admin/users/:id */
+  deleteAdmin: (id: string) =>
+    http.delete<DeleteAdminResponse>(`/admin/users/${encodeURIComponent(id)}`)
+      .then((r) => r.data),
 };

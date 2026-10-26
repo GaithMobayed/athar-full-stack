@@ -1,5 +1,7 @@
 import { create } from "zustand";
-import { authStoreType } from "./config";
+import { authStoreType, authUserType } from "./config";
+
+export type AuthUser = authUserType;
 
 function getExpFromJwt(token: string): number | null {
   try {

@@ -11,13 +11,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-cyan-600 text-white hover:bg-cyan-700 shadow-lg shadow-cyan-600/25 hover:shadow-cyan-600/40 hover:-translate-y-0.5 focus-visible:ring-cyan-500 disabled:bg-cyan-300",
+    "bg-brand text-white hover:bg-brand-hover shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-brand disabled:bg-brand/50",
   secondary:
-    "bg-white/60 text-cyan-800 border border-cyan-300 hover:bg-white hover:-translate-y-0.5 focus-visible:ring-cyan-500 disabled:opacity-50",
+    "bg-brand-subtle text-brand-strong border border-brand-border hover:bg-white hover:-translate-y-0.5 focus-visible:ring-brand disabled:opacity-50",
   ghost:
-    "bg-transparent text-gray-600 hover:bg-gray-100 hover:-translate-y-0.5 focus-visible:ring-gray-400 disabled:opacity-50",
+    "bg-transparent text-body hover:bg-canvas hover:-translate-y-0.5 focus-visible:ring-muted disabled:opacity-50",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 shadow-lg shadow-red-600/25 hover:shadow-red-600/40 hover:-translate-y-0.5 focus-visible:ring-red-500 disabled:bg-red-300",
+    "bg-danger text-white hover:bg-danger/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-danger disabled:opacity-50",
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {

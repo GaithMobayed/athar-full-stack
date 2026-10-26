@@ -13,7 +13,7 @@
 export async function register(): Promise<void> {
   // Only run on the Node.js runtime, not on the Edge runtime.
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    const { seedAdminIfNeeded } = await import("@/lib/db/seed");
+    const { seedAdminIfNeeded } = await import("@server/db/seed");
     await seedAdminIfNeeded();
   }
 }

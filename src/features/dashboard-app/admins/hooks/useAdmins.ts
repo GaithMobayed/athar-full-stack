@@ -26,3 +26,15 @@ export function useCreateAdmin() {
     },
   });
 }
+
+/** Deletes an admin and refreshes the list */
+export function useDeleteAdmin() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => adminApi.deleteAdmin(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ADMINS_QUERY_KEY });
+    },
+  });
+}

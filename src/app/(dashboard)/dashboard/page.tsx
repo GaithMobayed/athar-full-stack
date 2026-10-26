@@ -26,8 +26,8 @@ export default function DashboardIndexPage() {
 
   // Neutral spinner while resolving
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50">
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
+    <div className="flex min-h-screen items-center justify-center bg-canvas">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand border-t-transparent" />
     </div>
   );
 }

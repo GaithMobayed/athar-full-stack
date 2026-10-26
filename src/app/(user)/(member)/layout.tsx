@@ -1,7 +1,6 @@
 import Navbar from "@@/components/Navbar";
 import Footer from "@@/components/Footer";
-import Button from "@@/components/ui/button";
-import Link from "next/link";
+import AuthEntryControl from "@@/components/auth/AuthEntryControl";
 
 const navLinks = [
   { label: "الرئيسية", href: "#hero" },
@@ -31,11 +30,7 @@ export default function UserLayout({
             </li>
           ))}
         </ul>
-        <Link href="/login">
-          <Button variant="primary" size="md">
-            تسجيل الدخول
-          </Button>
-        </Link>
+        <AuthEntryControl />
       </Navbar>
       <main className="flex-1">{children}</main>
       <Footer />
