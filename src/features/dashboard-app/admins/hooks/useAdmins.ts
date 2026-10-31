@@ -5,7 +5,6 @@ import { adminApi, CreateAdminInput } from "../api/adminApi";
 
 export const ADMINS_QUERY_KEY = ["admin", "users"] as const;
 
-/** Fetches the list of admin accounts */
 export function useAdmins() {
   return useQuery({
     queryKey: ADMINS_QUERY_KEY,
@@ -15,7 +14,6 @@ export function useAdmins() {
   });
 }
 
-/** Creates a new admin and invalidates the list */
 export function useCreateAdmin() {
   const queryClient = useQueryClient();
 
@@ -27,7 +25,6 @@ export function useCreateAdmin() {
   });
 }
 
-/** Deletes an admin and refreshes the list */
 export function useDeleteAdmin() {
   const queryClient = useQueryClient();
 

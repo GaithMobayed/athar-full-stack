@@ -10,7 +10,6 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const EyeIcon = ({ open }: { open: boolean }) =>
   open ? (
-    // Eye open — visible
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
@@ -26,7 +25,6 @@ const EyeIcon = ({ open }: { open: boolean }) =>
       <circle cx="12" cy="12" r="3" />
     </svg>
   ) : (
-    // Eye closed — hidden
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"

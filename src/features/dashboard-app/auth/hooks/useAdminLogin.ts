@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { authApi, LoginCredentials } from "@/user-app/auth/api/authApi";
+import { dashboardAuthApi, type LoginCredentials } from "../api/authApi";
 import { useAuthStore } from "@/lib/store/authStore";
 
 export function useAdminLogin() {
@@ -11,7 +11,7 @@ export function useAdminLogin() {
 
   return useMutation({
     mutationFn: (credentials: LoginCredentials) =>
-      authApi.adminLogin(credentials),
+      dashboardAuthApi.adminLogin(credentials),
 
     onSuccess: ({ data }) => {
       setSession(data.accessToken, data.user);

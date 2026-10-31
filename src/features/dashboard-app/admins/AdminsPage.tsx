@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Plus, X } from "lucide-react";
+import Button from "@@/components/ui/button";
 import CreateAdminForm from "./components/CreateAdminForm";
 import AdminsTable from "./components/AdminsTable";
 
@@ -10,7 +12,6 @@ export default function AdminsPage() {
   return (
     <div className="space-y-8" dir="rtl">
 
-      {/* ── Page header ────────────────────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-extrabold text-ink">إدارة المشرفين</h1>
@@ -19,29 +20,24 @@ export default function AdminsPage() {
           </p>
         </div>
 
-        <button
+        <Button
+          type="button"
+          variant={showForm ? "ghost" : "primary"}
+          size="md"
           onClick={() => setShowForm((v) => !v)}
-          className={[
-            "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold",
-            "transition-colors duration-150",
-            showForm
-              ? "bg-canvas text-body hover:bg-line"
-              : "bg-brand text-white hover:bg-brand-hover",
-          ].join(" ")}
         >
           {showForm ? (
             <>
-              <span aria-hidden>✕</span> إلغاء
+              <X aria-hidden className="h-4 w-4" /> إلغاء
             </>
           ) : (
             <>
-              <span aria-hidden>+</span> إضافة مشرف
+              <Plus aria-hidden className="h-4 w-4" /> إضافة مشرف
             </>
           )}
-        </button>
+        </Button>
       </div>
 
-      {/* ── Create form (collapsible) ───────────────────────────────── */}
       {showForm && (
         <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-card">
           <h2 className="mb-5 text-base font-bold text-ink">
@@ -53,7 +49,6 @@ export default function AdminsPage() {
         </div>
       )}
 
-      {/* ── Admins table ────────────────────────────────────────────── */}
       <section>
         <h2 className="mb-4 text-base font-bold text-ink">المشرفون الحاليون</h2>
         <AdminsTable />

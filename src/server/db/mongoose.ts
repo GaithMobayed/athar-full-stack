@@ -8,16 +8,11 @@ if (!MONGODB_URI) {
   );
 }
 
-/**
- * Cached connection — prevents creating a new connection on every
- * hot-reload in Next.js development mode.
- */
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
 }
 
-// Extend the NodeJS global type to hold the cache between reloads.
 declare global {
   var _mongooseCache: MongooseCache | undefined;
 }

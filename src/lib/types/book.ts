@@ -7,6 +7,7 @@ export interface Book {
   coverFileName: string;
   pdfFileName: string;
   pdfSize: number;
+  downloadCount: number;
   createdAt: string;
   coverUrl: string | null;
   pdfUrl: string;

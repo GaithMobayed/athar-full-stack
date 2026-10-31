@@ -1,21 +1,8 @@
-/**
- * Edge-compatible JWT decoder.
- *
- * `jsonwebtoken` uses Node.js crypto APIs that are unavailable in the
- * Next.js Edge runtime (middleware). This file provides a lightweight
- * alternative that uses the Web Crypto API (available everywhere) to
- * verify HS256 JWT signatures.
- *
- * Only HS256 is supported — which matches what jsonwebtoken uses by
- * default when given a plain string secret.
- */
 
 import type { TokenPayload } from "./tokens";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function base64UrlDecode(str: string): Uint8Array {
-  // Replace URL-safe chars and add padding.
   const base64 = str.replace(/-/g, "+").replace(/_/g, "/");
   const padded = base64.padEnd(
     base64.length + ((4 - (base64.length % 4)) % 4),
@@ -36,20 +23,12 @@ async function importHmacKey(secret: string): Promise<CryptoKey> {
   );
 }
 
-// ─── Exported function ────────────────────────────────────────────────────────
 
 export interface EdgeDecodedToken extends TokenPayload {
   iat?: number;
   exp?: number;
 }
 
-/**
- * Verifies an HS256 JWT signature using the Web Crypto API and returns
- * the decoded payload. Throws on invalid signature or expired token.
- *
- * @param token   The JWT string (header.payload.signature)
- * @param secret  The HMAC secret used to sign the token
- */
 export async function verifyTokenEdge(
   token: string,
   secret: string,
@@ -59,7 +38,6 @@ export async function verifyTokenEdge(
 
   const [headerB64, payloadB64, signatureB64] = parts;
 
-  // Verify signature.
   const key = await importHmacKey(secret);
   const encoder = new TextEncoder();
   const data = encoder.encode(`${headerB64}.${payloadB64}`);

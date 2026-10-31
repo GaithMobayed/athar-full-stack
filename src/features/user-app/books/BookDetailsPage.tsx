@@ -1,22 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { isAxiosError } from "axios";
-import { ArrowRight, Download } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Download, LogIn } from "lucide-react";
 import Alert from "@@/components/ui/alert";
 import { BookCover } from "@@/components/BookCard";
+import { downloadBookPdf } from "@/lib/downloadBook";
+import { getErrorMessage } from "@/lib/getErrorMessage";
+import { useAuthStore } from "@/lib/store/authStore";
 import { usePublicBook } from "./hooks/useBooks";
-
-function getErrorMessage(error: unknown): string {
-  if (isAxiosError<{ message?: string }>(error)) {
-    return error.response?.data?.message ?? "تعذر تحميل بيانات الكتاب.";
-  }
-  return error instanceof Error ? error.message : "حدث خطأ غير متوقع.";
-}
 
 export default function BookDetailsPage({ bookId }: { bookId: string }) {
   const bookQuery = usePublicBook(bookId);
   const book = bookQuery.data;
+  const status = useAuthStore((state) => state.status);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  async function handleDownload() {
+    if (!book || isDownloading) return;
+    setDownloadError(null);
+    setIsDownloading(true);
+    try {
+      await downloadBookPdf(book.id, book.pdfFileName);
+    } catch (error) {
+      setDownloadError(getErrorMessage(error));
+    } finally {
+      setIsDownloading(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-canvas px-4 py-10 sm:px-6 lg:py-14">
@@ -78,15 +90,42 @@ export default function BookDetailsPage({ bookId }: { bookId: string }) {
                     م.ب
                   </dd>
                 </div>
+                <div>
+                  <dt className="text-xs text-muted">عدد التحميلات</dt>
+                  <dd className="mt-1 text-sm font-medium text-ink">
+                    {book.downloadCount.toLocaleString("ar")}
+                  </dd>
+                </div>
               </dl>
 
-              <a
-                href={book.pdfUrl}
-                className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-              >
-                <Download aria-hidden="true" className="h-5 w-5" />
-                تحميل الكتاب PDF
-              </a>
+              {status === "authenticated" ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleDownload}
+                    disabled={isDownloading}
+                    className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <Download aria-hidden="true" className="h-5 w-5" />
+                    {isDownloading ? "جارٍ التحضير للتحميل…" : "تحميل الكتاب PDF"}
+                  </button>
+                  {downloadError && (
+                    <Alert
+                      type="error"
+                      message={downloadError}
+                      className="mt-3"
+                    />
+                  )}
+                </>
+              ) : status === "guest" ? (
+                <Link
+                  href="/login"
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                >
+                  <LogIn aria-hidden="true" className="h-5 w-5" />
+                  سجّل الدخول لتحميل الكتاب
+                </Link>
+              ) : null}
             </div>
           </section>
         ) : null}

@@ -41,6 +41,7 @@ function toBookResponse(book: IBook): Book {
     coverFileName: book.coverFileName ?? "",
     pdfFileName: book.pdfFileName,
     pdfSize: book.pdfSize,
+    downloadCount: book.downloadCount ?? 0,
     createdAt: book.createdAt.toISOString(),
     coverUrl: book.coverStorageName ? `/api/books/${id}/cover` : null,
     pdfUrl: `/api/books/${id}/download`,
@@ -240,6 +241,12 @@ export async function deleteBook(id: string): Promise<void> {
   const book = await findBook(id);
   await book.deleteOne();
   await removeStoredFiles([book.pdfStorageName, book.coverStorageName]);
+}
+
+export async function incrementDownload(id: string): Promise<void> {
+  if (!isValidObjectId(id)) return;
+  await connectToDatabase();
+  await BookModel.findByIdAndUpdate(id, { $inc: { downloadCount: 1 } });
 }
 
 export async function readBookAsset(

@@ -1,26 +1,18 @@
 import mongoose, { Document, Model, Schema } from "mongoose";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type UserRole = "user" | "admin";
 
 export interface IUser extends Document {
   name: string;
   email: string;
-  /** Absent for Google-only accounts */
   password?: string;
   role: UserRole;
-  /**
-   * Stores active refresh tokens for this user.
-   * Supports multi-device sessions; token rotation removes the old entry
-   * and inserts the new one on every refresh call.
-   */
   refreshTokens: string[];
   createdAt: Date;
   updatedAt: Date;
 }
 
-// ─── Schema ───────────────────────────────────────────────────────────────────
 
 const UserSchema = new Schema<IUser>(
   {
@@ -42,7 +34,7 @@ const UserSchema = new Schema<IUser>(
     password: {
       type: String,
       minlength: [8, "Password must be at least 8 characters"],
-      select: false, // never returned in queries by default
+      select: false,
     },
     role: {
       type: String,
@@ -52,7 +44,7 @@ const UserSchema = new Schema<IUser>(
     refreshTokens: {
       type: [String],
       default: [],
-      select: false, // never returned in queries by default
+      select: false,
     },
   },
   {
@@ -60,13 +52,10 @@ const UserSchema = new Schema<IUser>(
   }
 );
 
-// ─── Indexes ──────────────────────────────────────────────────────────────────
 
 UserSchema.index({ email: 1 });
 
-// ─── Model ────────────────────────────────────────────────────────────────────
 
-// Prevent model re-compilation during Next.js hot-reloads.
 const User: Model<IUser> =
   (mongoose.models.User as Model<IUser>) ||
   mongoose.model<IUser>("User", UserSchema);

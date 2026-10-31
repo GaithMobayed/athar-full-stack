@@ -1,20 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { isAxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import Alert from "@@/components/ui/alert";
 import BooksEmptyState from "@@/components/books/BooksEmptyState";
 import BooksGrid from "@@/components/books/BooksGrid";
 import BooksSearch from "@@/components/books/BooksSearch";
+import { getErrorMessage } from "@/lib/getErrorMessage";
 import { usePublicBooks } from "./hooks/useBooks";
-
-function getErrorMessage(error: unknown): string {
-  if (isAxiosError<{ message?: string }>(error)) {
-    return error.response?.data?.message ?? "تعذر تحميل الكتب. حاول مرة أخرى.";
-  }
-  return error instanceof Error ? error.message : "حدث خطأ غير متوقع.";
-}
 
 export default function BooksPage() {
   const router = useRouter();

@@ -1,15 +1,13 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { useAuthStore } from "@/lib/store/authStore";
 
-// ─── Axios instance ───────────────────────────────────────────────────────────
 
 const http = axios.create({
   baseURL: "/api",
-  withCredentials: true, // sends HTTP-only cookie on every request
+  withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
 
-// ─── Request interceptor — attach access token ────────────────────────────────
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = useAuthStore.getState().accessToken;

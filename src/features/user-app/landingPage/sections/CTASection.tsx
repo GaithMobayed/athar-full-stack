@@ -1,10 +1,8 @@
 import React from "react";
 import SectionContainer from "@@/components/ui/sectionContainer";
-import Button from "@@/components/ui/button";
 import {
   Highlight,
   IslamicPattern,
-  ArrowLeft,
 } from "../components/sectionParts";
 import {
   BeneficiaryCard,
@@ -49,27 +47,23 @@ export default function CTASection() {
   return (
     <SectionContainer
       id="impact-cta"
-      className="py-16 md:py-24 bg-(--color-athar-tint-pale) relative overflow-hidden"
+      className="py-16 md:py-24 bg-brand-surface relative overflow-hidden"
     >
-      {/* Background glows */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none overflow-hidden"
       >
-        <div className="absolute -top-24 -right-24 w-105 h-105 rounded-full bg-cyan-200/40 blur-3xl" />
-        <div className="absolute -bottom-32 -left-10 w-90 h-90 rounded-full bg-sky-200/40 blur-3xl" />
+        <div className="absolute -top-24 -right-24 w-105 h-105 rounded-full bg-brand-subtle/60 blur-3xl" />
+        <div className="absolute -bottom-32 -left-10 w-90 h-90 rounded-full bg-brand-subtle/40 blur-3xl" />
       </div>
 
-      {/* One big card holds the whole CTA */}
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* offset frame */}
         <div
           aria-hidden
-          className="absolute inset-0 -translate-x-3 translate-y-3 rounded-[36px] border-2 border-cyan-300/60"
+          className="absolute inset-0 -translate-x-3 translate-y-3 rounded-[36px] border-2 border-brand-border"
         />
 
-        <div className="relative bg-white/90 backdrop-blur-sm rounded-[36px] border border-cyan-100 shadow-2xl shadow-cyan-900/10 overflow-hidden px-6 py-12 sm:px-12 sm:py-16 text-center">
-          {/* pattern inside the card, fades toward the center */}
+        <div className="relative bg-surface/90 backdrop-blur-sm rounded-[36px] border border-brand-border shadow-raised overflow-hidden px-6 py-12 sm:px-12 sm:py-16 text-center">
           <div
             aria-hidden
             className="absolute inset-0 pointer-events-none mask-[radial-gradient(ellipse_at_center,transparent_30%,black_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,transparent_30%,black_100%)]"
@@ -78,35 +72,33 @@ export default function CTASection() {
           </div>
 
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 text-sm font-semibold text-(--color-athar-primary) bg-white border border-cyan-100 rounded-full shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 text-sm font-semibold text-brand-strong bg-surface border border-brand-border rounded-full shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand" />
               أثرٌ يمتدّ
             </span>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 leading-[1.6] mb-6 max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink leading-[1.6] mb-6 max-w-3xl mx-auto">
               نؤمن أنّ قيمة العمل التعليمي لا تُقاس بعدد صفحاته، بل{" "}
               <Highlight>بعظيم أثره ونفعه</Highlight>.
             </h2>
 
-            <p className="text-slate-600 text-base sm:text-lg leading-loose max-w-2xl mx-auto mb-10">
+            <p className="text-body text-base sm:text-lg leading-loose max-w-2xl mx-auto mb-10">
               نسعى إلى بناء تجربة تعليمية يستفيد منها{" "}
-              <span className="text-slate-900 font-bold">الطالب</span>، ويجد
-              فيها <span className="text-slate-900 font-bold">المدرّس</span>{" "}
+              <span className="text-ink font-bold">الطالب</span>، ويجد
+              فيها <span className="text-ink font-bold">المدرّس</span>{" "}
               عونًا له، وتجد فيها{" "}
-              <span className="text-slate-900 font-bold">
+              <span className="text-ink font-bold">
                 المؤسسات التعليمية
               </span>{" "}
               مواد تساعدها على تطوير عملها.
             </p>
 
-            {/* Beneficiaries */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 max-w-3xl mx-auto">
               {beneficiaries.map((b) => (
                 <BeneficiaryCard key={b.title} item={b} />
               ))}
             </div>
 
-            {/* CTA button */}
             <CallToActionsButtons></CallToActionsButtons>
           </div>
         </div>

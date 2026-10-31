@@ -12,7 +12,7 @@ export default function LoginPage() {
           ليس لديك حساب؟{" "}
           <Link
             href="/register"
-            className="font-semibold text-cyan-700 hover:text-cyan-600 underline underline-offset-2"
+            className="font-semibold text-brand-strong hover:text-brand underline underline-offset-2"
           >
             أنشئ حساباً
           </Link>

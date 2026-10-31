@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { isAxiosError } from "axios";
 import Alert from "@@/components/ui/alert";
 import BooksEmptyState from "@@/components/books/BooksEmptyState";
 import BooksGrid from "@@/components/books/BooksGrid";
 import BooksSearch from "@@/components/books/BooksSearch";
 import type { Book, BookWriteInput } from "@@/lib/types/book";
+import { getErrorMessage } from "@/lib/getErrorMessage";
 import BooksPageHeader from "./components/BooksPageHeader";
 import BookDetailsDialog from "./components/BookDetailsDialog";
 import CreateBookDialog from "./components/CreateBookDialog";
@@ -16,13 +16,6 @@ import {
   useDeleteBook,
   useUpdateBook,
 } from "./hooks/useBooks";
-
-function getErrorMessage(error: unknown): string {
-  if (isAxiosError<{ message?: string }>(error)) {
-    return error.response?.data?.message ?? "تعذر تنفيذ الطلب. حاول مرة أخرى.";
-  }
-  return error instanceof Error ? error.message : "حدث خطأ غير متوقع.";
-}
 
 export default function BooksPage() {
   const booksQuery = useAdminBooks();
@@ -77,6 +70,7 @@ export default function BooksPage() {
             count={filteredBooks.length}
             search={search}
             onSearchChange={setSearch}
+            label="ابحث باسم الكتاب"
           />
 
           {filteredBooks.length > 0 ? (

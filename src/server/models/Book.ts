@@ -11,6 +11,7 @@ export interface IBook extends Document {
   pdfFileName: string;
   pdfStorageName: string;
   pdfSize: number;
+  downloadCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -27,6 +28,7 @@ const BookSchema = new Schema<IBook>(
     pdfFileName: { type: String, required: true },
     pdfStorageName: { type: String, required: true },
     pdfSize: { type: Number, required: true, min: 1 },
+    downloadCount: { type: Number, required: true, default: 0, min: 0 },
   },
   { timestamps: true },
 );

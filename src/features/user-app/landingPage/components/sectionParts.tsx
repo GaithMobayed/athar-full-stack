@@ -1,16 +1,13 @@
 import React from "react";
 
-/* Shared building blocks. Same visual language as the new Hero:
-   soft glows, faded pattern, hand-drawn underline, offset frame. */
 
-/* ── Hand-drawn underline (same as Hero) ─────────────────────── */
 export function Underline() {
   return (
     <svg
       aria-hidden
       viewBox="0 0 200 12"
       preserveAspectRatio="none"
-      className="absolute right-0 -bottom-2 w-full h-3 text-cyan-400"
+      className="absolute right-0 -bottom-2 w-full h-3 text-brand"
     >
       <path
         d="M2 8 Q 50 0, 100 6 T 198 5"
@@ -23,17 +20,15 @@ export function Underline() {
   );
 }
 
-/* Highlighted word inside a heading */
 export function Highlight({ children }: { children: React.ReactNode }) {
   return (
-    <span className="relative inline-block text-[var(--color-athar-primary)]">
+    <span className="relative inline-block text-brand">
       {children}
       <Underline />
     </span>
   );
 }
 
-/* ── Section header: badge + h2 + optional paragraph ─────────── */
 export function SectionHeader({
   badge,
   title,
@@ -47,15 +42,15 @@ export function SectionHeader({
 }) {
   return (
     <div className={`text-center mx-auto mb-14 ${className}`}>
-      <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold text-[var(--color-athar-primary)] bg-white/80 backdrop-blur-sm border border-cyan-100 rounded-full shadow-sm">
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
+      <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 text-sm font-semibold text-brand-strong bg-surface/80 backdrop-blur-sm border border-brand-border rounded-full shadow-sm">
+        <span className="w-1.5 h-1.5 rounded-full bg-brand" />
         {badge}
       </span>
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 leading-[1.5]">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink leading-[1.5]">
         {title}
       </h2>
       {desc && (
-        <p className="mt-5 text-slate-600 text-base sm:text-lg leading-loose">
+        <p className="mt-5 text-body text-base sm:text-lg leading-loose">
           {desc}
         </p>
       )}
@@ -63,12 +58,12 @@ export function SectionHeader({
   );
 }
 
-/* ── Background glows (same idea as Hero) ────────────────────── */
+/* ── Background glows ─────────────────────────────────────────── */
 export function Glows() {
   return (
     <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden">
-      <div className="absolute -top-24 -right-24 w-[380px] h-[380px] rounded-full bg-cyan-200/40 blur-3xl" />
-      <div className="absolute -bottom-32 -left-10 w-[340px] h-[340px] rounded-full bg-sky-200/40 blur-3xl" />
+      <div className="absolute -top-24 -right-24 w-[380px] h-[380px] rounded-full bg-brand-subtle/60 blur-3xl" />
+      <div className="absolute -bottom-32 -left-10 w-[340px] h-[340px] rounded-full bg-brand-subtle/40 blur-3xl" />
     </div>
   );
 }
@@ -76,7 +71,7 @@ export function Glows() {
 /* ── Islamic pattern. Give each use a unique `id`. ───────────── */
 export function IslamicPattern({
   id,
-  stroke = "#0891b2",
+  stroke = "#007c9e",
   className = "opacity-[0.09]",
 }: {
   id: string;

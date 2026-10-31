@@ -4,12 +4,6 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/lib/store/authStore";
 
-/**
- * /dashboard — smart redirect index.
- * Waits for AuthBootstrap to finish hydrating the store, then:
- *   - authenticated admin → /dashboard/overview
- *   - anyone else         → /dashboard/login
- */
 export default function DashboardIndexPage() {
   const status = useAuthStore((s) => s.status);
   const user = useAuthStore((s) => s.user);
@@ -24,7 +18,6 @@ export default function DashboardIndexPage() {
     }
   }, [status, user, router]);
 
-  // Neutral spinner while resolving
   return (
     <div className="flex min-h-screen items-center justify-center bg-canvas">
       <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand border-t-transparent" />

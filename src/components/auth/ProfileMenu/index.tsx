@@ -5,7 +5,6 @@ import Button from "@@/components/ui/button";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useLogout } from "@/user-app/auth/hooks/useLogout";
 
-/** Derive up to two initials from a display name (Req 2.1). */
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return "";
@@ -21,7 +20,6 @@ export default function ProfileMenu() {
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Click-outside dismissal (Req 4.2)
   useEffect(() => {
     if (!open) return;
     function onPointerDown(e: MouseEvent) {
@@ -38,7 +36,6 @@ export default function ProfileMenu() {
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Circular profile button (Req 2.1, 2.2, 2.3) */}
       <button
         ref={buttonRef}
         type="button"
@@ -48,7 +45,6 @@ export default function ProfileMenu() {
         onClick={() => setOpen((v) => !v)}
         onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {
           if (e.key === "Escape" && open) {
-            // Req 4.1
             setOpen(false);
             buttonRef.current?.focus();
           }
@@ -61,7 +57,6 @@ export default function ProfileMenu() {
         {initials}
       </button>
 
-      {/* Dropdown overlay (Req 3.1–3.4, 4.4) */}
       {open && (
         <div
           role="menu"

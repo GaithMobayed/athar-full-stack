@@ -57,7 +57,6 @@ export default function SolutionSection() {
       id="solution"
       className="py-16 md:py-24 bg-white relative overflow-hidden"
     >
-      {/* Background */}
       <Glows />
       <FadedPattern id="pattern-solution" side="right" />
 
@@ -72,14 +71,12 @@ export default function SolutionSection() {
           desc="نعمل على إعداد مناهج تعليمية متنوعة تجمع بين أصالة المادة العلمية، ووضوح العرض، وجاذبيّة التصميم، من خلال مناهج مختصرة ومنظّمة نسعى من خلالها إلى تحسين تقديم الدروس وتعزيز تفاعل الطلاب."
         />
 
-        {/* ── Pillars ───────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {solutionPillars.map((pillar) => (
             <PillarCard key={pillar.id} pillar={pillar} />
           ))}
         </div>
 
-        {/* ── Goal banner ───────────────────────────── */}
         <GoalBanner />
       </div>
     </SectionContainer>

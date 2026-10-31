@@ -21,6 +21,7 @@ export default function BooksGrid({ books, onSelectBook }: BooksGridProps) {
               title={book.title}
               author={book.author}
               coverImage={book.coverUrl ?? undefined}
+              downloadCount={book.downloadCount}
               onClick={() => onSelectBook(book)}
             />
           </div>

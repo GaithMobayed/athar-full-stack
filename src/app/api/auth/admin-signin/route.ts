@@ -7,14 +7,6 @@ import {
 } from "@server/api/auth-response";
 import { serverError, validationError } from "@server/api/response";
 
-/**
- * POST /api/auth/admin-signin
- *
- * Body: { email, password }
- *
- * Sets HTTP-only refreshToken cookie.
- * Returns: { accessToken, user: { id, name, email, role } }
- */
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));

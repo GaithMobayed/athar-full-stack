@@ -8,14 +8,6 @@ import {
   verifySessionAccessToken,
 } from "@server/auth/service";
 
-/**
- * POST /api/auth/logout
- *
- * Reads refreshToken from HTTP-only cookie (no body needed).
- * Pass query param ?all=true to invalidate all sessions.
- * Requires valid access token in Authorization header.
- * Clears the refreshToken cookie on success.
- */
 export async function POST(req: NextRequest) {
   try {
     const accessToken = extractBearerToken(req.headers.get("authorization"));

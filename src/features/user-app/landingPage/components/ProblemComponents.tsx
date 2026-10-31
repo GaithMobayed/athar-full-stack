@@ -1,7 +1,6 @@
 import React from "react";
 import { IslamicPattern } from "./sectionParts";
 
-/* ── Data type for a problem card ───────────────────────────── */
 export interface ProblemItem {
   id: string;
   title: string;
@@ -13,11 +12,9 @@ export interface ProblemItem {
   icon: React.ReactNode;
 }
 
-/* ── Single problem card ─────────────────────────────────────── */
 export function ProblemCard({ item }: { item: ProblemItem }) {
   return (
     <div className="group relative">
-      {/* soft colored glow behind the card (shows on hover) */}
       <div
         aria-hidden
         className={`absolute -inset-3 rounded-[32px] ${item.glow} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
@@ -48,13 +45,11 @@ export function ProblemCard({ item }: { item: ProblemItem }) {
 export function ImpactBanner() {
   return (
     <div className="relative max-w-5xl mx-auto">
-      {/* offset frame */}
       <div
         aria-hidden
         className="absolute inset-0 -translate-x-3 translate-y-3 rounded-[28px] border-2 border-cyan-300/60"
       />
       <div className="relative rounded-[28px] bg-gradient-to-l from-[var(--color-athar-primary)] to-[var(--color-athar-hover)] text-white p-7 sm:p-10 shadow-2xl shadow-cyan-900/20 overflow-hidden">
-        {/* white pattern inside the banner */}
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <IslamicPattern id="pattern-impact" stroke="#ffffff" className="opacity-[0.12]" />
         </div>

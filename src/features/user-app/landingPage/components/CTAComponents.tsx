@@ -1,13 +1,11 @@
 import React from "react";
 
-/* ── Data type for a beneficiary card ───────────────────────── */
 export interface BeneficiaryItem {
   title: string;
   desc: string;
   icon: React.ReactNode;
 }
 
-/* ── Single beneficiary card ─────────────────────────────────── */
 export function BeneficiaryCard({ item }: { item: BeneficiaryItem }) {
   return (
     <div className="bg-white p-5 rounded-2xl border border-cyan-100 shadow-lg shadow-cyan-900/5 flex flex-col items-center text-center">

@@ -16,7 +16,6 @@ export function useRegister() {
     onSuccess: ({ data }) => {
       setSession(data.accessToken, data.user);
       rememberEmail(data.user.email);
-      console.log(data);
       const callbackUrl = searchParams.get("callbackUrl") ?? "/";
       router.push(callbackUrl);
       router.refresh();

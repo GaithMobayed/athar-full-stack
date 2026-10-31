@@ -4,12 +4,14 @@ interface BooksSearchProps {
   count: number;
   search: string;
   onSearchChange: (value: string) => void;
+  label?: string;
 }
 
 export default function BooksSearch({
   count,
   search,
   onSearchChange,
+  label = "ابحث باسم الكتاب أو المؤلف",
 }: BooksSearchProps) {
   return (
     <section
@@ -20,7 +22,7 @@ export default function BooksSearch({
         <Input
           id="book-search"
           type="search"
-          label="ابحث باسم الكتاب أو المؤلف"
+          label={label}
           placeholder="اكتب اسم الكتاب أو المؤلف..."
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}

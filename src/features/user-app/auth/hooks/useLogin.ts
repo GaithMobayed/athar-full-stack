@@ -17,7 +17,6 @@ export function useLogin() {
       setSession(data.accessToken, data.user);
       rememberEmail(data.user.email);
 
-      // Redirect to callbackUrl or home
       const callbackUrl = searchParams.get("callbackUrl") ?? "/";
       router.replace(callbackUrl);
       router.refresh();

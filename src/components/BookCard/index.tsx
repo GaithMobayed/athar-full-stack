@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Download } from "lucide-react";
 
 interface BookCoverProps {
   title: string;
@@ -9,6 +9,7 @@ interface BookCoverProps {
 
 interface BookCardProps extends BookCoverProps {
   author: string;
+  downloadCount?: number;
   onClick: () => void;
 }
 
@@ -55,6 +56,7 @@ export default function BookCard({
   title,
   author,
   coverImage,
+  downloadCount,
   onClick,
 }: BookCardProps) {
   return (
@@ -77,6 +79,12 @@ export default function BookCard({
         {title}
       </span>
       <span className="mt-1 line-clamp-1 text-sm text-muted">{author}</span>
+      {typeof downloadCount === "number" && (
+        <span className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
+          <Download aria-hidden="true" className="h-3 w-3" />
+          {downloadCount.toLocaleString("ar")}
+        </span>
+      )}
       <span className="mt-3 text-sm font-medium text-brand-strong group-hover:text-brand">
         عرض التفاصيل
       </span>

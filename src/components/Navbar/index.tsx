@@ -14,7 +14,6 @@ export default function Navbar({ children }: NavbarProps) {
           <Image src={logo} alt="شعار أثَر" height={64} priority />
         </Link>
 
-        {/* Hidden on small screens, visible from md up */}
         {children}
       </nav>
     </header>

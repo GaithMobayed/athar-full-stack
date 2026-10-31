@@ -7,11 +7,11 @@ import Button from "@@/components/ui/button";
 import Alert from "@@/components/ui/alert";
 import { useLogin } from "../../hooks/useLogin";
 import { useAuthStore } from "@/lib/store/authStore";
+import { getFormErrorMessage } from "@/lib/getErrorMessage";
 import { loginFormSchema } from "./config";
 import z from "zod";
-import { loginFormPropsType } from "./types";
 
-export default function LoginForm({}: loginFormPropsType) {
+export default function LoginForm() {
   const { mutate: login, isPending, error } = useLogin();
 
   const lastEmail = useAuthStore((s) => s.lastEmail);
@@ -27,12 +27,7 @@ export default function LoginForm({}: loginFormPropsType) {
     defaultValues: { email: lastEmail ?? "" },
   });
 
-  const errorMessage = (() => {
-    if (!error) return null;
-    const data = (error as { response?: { data?: { message?: string } } })
-      ?.response?.data;
-    return data?.message ?? "حدث خطأ، يرجى المحاولة مجدداً";
-  })();
+  const errorMessage = getFormErrorMessage(error);
 
   return (
     <form

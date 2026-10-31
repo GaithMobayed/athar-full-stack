@@ -67,9 +67,8 @@ export default function ProblemSection() {
   return (
     <SectionContainer
       id="challenges"
-      className="py-16 md:py-24 bg-[var(--color-athar-tint-pale)] relative overflow-hidden"
+      className="py-16 md:py-24 bg-brand-surface relative overflow-hidden"
     >
-      {/* Background */}
       <Glows />
       <FadedPattern id="pattern-problem" side="left" />
 
@@ -85,14 +84,12 @@ export default function ProblemSection() {
           className="max-w-2xl"
         />
 
-        {/* ── Problem cards ─────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-14">
           {problems.map((item) => (
             <ProblemCard key={item.id} item={item} />
           ))}
         </div>
 
-        {/* ── Impact banner ─────────────────────────── */}
         <ImpactBanner />
       </div>
     </SectionContainer>

@@ -3,10 +3,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 
-/**
- * Creates a stable QueryClient instance per component mount.
- * Using useState ensures we don't share state across requests in SSR.
- */
 export default function QueryProvider({
   children,
 }: {
@@ -17,7 +13,7 @@ export default function QueryProvider({
       new QueryClient({
         defaultOptions: {
           queries: {
-            staleTime: 60 * 1000, // 1 minute default
+            staleTime: 60 * 1000,
             retry: 1,
           },
         },

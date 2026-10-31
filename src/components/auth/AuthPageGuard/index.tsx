@@ -18,7 +18,6 @@ function Spinner() {
 
 type AuthPageGuardProps = {
   children: React.ReactNode;
-  /** Role-specific destinations for authenticated users. Defaults to "/". */
   redirectTo?: Partial<Record<authUserType["role"], string>>;
 };
 

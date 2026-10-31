@@ -15,13 +15,12 @@ export function useLogout() {
 
     onSuccess: () => {
       clearSession();
-      queryClient.clear(); // wipe all cached queries
+      queryClient.clear();
       router.push("/login");
       router.refresh();
     },
 
     onError: () => {
-      // Even if the server call fails, clear the client-side session
       clearSession();
       queryClient.clear();
       router.push("/login");

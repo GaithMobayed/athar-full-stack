@@ -8,14 +8,12 @@ import Button from "@@/components/ui/button";
 import Alert from "@@/components/ui/alert";
 import { useAdminLogin } from "../hooks/useAdminLogin";
 import { useAuthStore } from "@/lib/store/authStore";
+import { getFormErrorMessage } from "@/lib/getErrorMessage";
 import { adminLoginFormSchema } from "./config";
-import { adminLoginFormPropsType } from "./types";
-
-
 
 type FormValues = z.infer<typeof adminLoginFormSchema>;
 
-export default function AdminLoginForm({}:adminLoginFormPropsType) {
+export default function AdminLoginForm() {
   const { mutate: login, isPending, error } = useAdminLogin();
   const lastEmail = useAuthStore((s) => s.lastEmail);
 
@@ -28,12 +26,7 @@ export default function AdminLoginForm({}:adminLoginFormPropsType) {
     defaultValues: { email: lastEmail ?? "" },
   });
 
-  const errorMessage = (() => {
-    if (!error) return null;
-    const data = (error as { response?: { data?: { message?: string } } })
-      ?.response?.data;
-    return data?.message ?? "حدث خطأ، يرجى المحاولة مجدداً";
-  })();
+  const errorMessage = getFormErrorMessage(error);
 
   return (
     <form

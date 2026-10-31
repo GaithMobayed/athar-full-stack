@@ -7,26 +7,32 @@ import Input from "@@/components/ui/input";
 import Button from "@@/components/ui/button";
 import Alert from "@@/components/ui/alert";
 import { useRegister } from "../../hooks/useRegister";
-import { registerFormschema } from "./config";
-import { registerFormPropsType } from "./types";
+import { getFormErrorMessage } from "@/lib/getErrorMessage";
 
-type FormValues = z.infer<typeof registerFormschema>;
+const registerFormSchema = z
+  .object({
+    name: z.string().min(2, "الاسم يجب أن يكون حرفين على الأقل"),
+    email: z.string().email("البريد الإلكتروني غير صحيح"),
+    password: z.string().min(8, "كلمة المرور يجب أن تكون 8 أحرف على الأقل"),
+    confirmPassword: z.string().min(1, "تأكيد كلمة المرور مطلوب"),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    message: "كلمتا المرور غير متطابقتين",
+    path: ["confirmPassword"],
+  });
 
-export default function RegisterForm({}: registerFormPropsType) {
+type FormValues = z.infer<typeof registerFormSchema>;
+
+export default function RegisterForm() {
   const { mutate: register, isPending, error } = useRegister();
 
   const {
     register: field,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(registerFormschema) });
+  } = useForm<FormValues>({ resolver: zodResolver(registerFormSchema) });
 
-  const errorMessage = (() => {
-    if (!error) return null;
-    const data = (error as { response?: { data?: { message?: string } } })
-      ?.response?.data;
-    return data?.message ?? "حدث خطأ، يرجى المحاولة مجدداً";
-  })();
+  const errorMessage = getFormErrorMessage(error);
 
   const onSubmit = ({ name, email, password }: FormValues) =>
     register({ name, email, password });

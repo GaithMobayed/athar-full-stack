@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, Pencil, Trash2, X } from "lucide-react";
 import Button from "@@/components/ui/button";
 import Alert from "@@/components/ui/alert";
 import { BookCover } from "@@/components/BookCard";
-import type { Book } from "../bookData";
+import { downloadBookPdf } from "@/lib/downloadBook";
+import { getErrorMessage } from "@/lib/getErrorMessage";
+import type { Book } from "@@/lib/types/book";
 
 interface BookDetailsDialogProps {
   book: Book;
@@ -36,6 +38,21 @@ export default function BookDetailsDialog({
   deleteError,
 }: BookDetailsDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  async function handleDownload() {
+    if (isDownloading) return;
+    setDownloadError(null);
+    setIsDownloading(true);
+    try {
+      await downloadBookPdf(book.id, book.pdfFileName);
+    } catch (error) {
+      setDownloadError(getErrorMessage(error));
+    } finally {
+      setIsDownloading(false);
+    }
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -60,6 +77,10 @@ export default function BookDetailsDialog({
       value: book.pdfSize ? formatFileSize(book.pdfSize) : "غير متاح",
     },
     { label: "ملف الكتاب", value: book.pdfFileName || "غير مرفق" },
+    {
+      label: "عدد التحميلات",
+      value: (book.downloadCount ?? 0).toLocaleString("ar"),
+    },
   ];
   const coverImage = book.coverUrl ?? undefined;
   const handleDialogClose = () => {
@@ -120,14 +141,20 @@ export default function BookDetailsDialog({
           </dl>
 
           {book.pdfUrl ? (
-            <a
-              href={book.pdfUrl}
-              download={book.pdfFileName}
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-            >
-              <Download aria-hidden="true" className="h-4 w-4" />
-              تحميل ملف الكتاب
-            </a>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={isDownloading}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Download aria-hidden="true" className="h-4 w-4" />
+                {isDownloading ? "جارٍ التحضير للتحميل…" : "تحميل ملف الكتاب"}
+              </button>
+              {downloadError && (
+                <Alert type="error" message={downloadError} className="mt-3" />
+              )}
+            </div>
           ) : (
             <p className="mt-6 text-sm text-muted">
               ملف التنزيل غير متاح للبيانات التجريبية.

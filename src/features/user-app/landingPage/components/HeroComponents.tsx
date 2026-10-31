@@ -1,6 +1,5 @@
 import React from "react";
 
-/* ── Floating badge that appears over the hero image ─────────── */
 export function FloatingBadge({
   icon,
   label,
