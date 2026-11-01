@@ -3,6 +3,8 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isValidObjectId } from "mongoose";
 import type { Book, BookFields } from "@@/lib/types/book";
+import type { PaginatedResult } from "@@/lib/types/pagination";
+import type { PaginationParams } from "@server/api/pagination";
 import { connectToDatabase } from "@server/db/mongoose";
 import BookModel, { type IBook } from "@server/models/Book";
 
@@ -139,10 +141,30 @@ async function findBook(id: string): Promise<IBook> {
   return book;
 }
 
-export async function listBooks(): Promise<Book[]> {
+export async function listBooks(
+  params: PaginationParams,
+): Promise<PaginatedResult<Book>> {
   await connectToDatabase();
-  const books = await BookModel.find().sort({ createdAt: -1 });
-  return books.map(toBookResponse);
+  const search = params.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const filter = search
+    ? {
+        $or: ["title", "author", "category"].map((field) => ({
+          [field]: { $regex: search, $options: "i" },
+        })),
+      }
+    : {};
+  const total = await BookModel.countDocuments(filter);
+  const totalPages = Math.ceil(total / params.limit);
+  const page = Math.min(params.page, Math.max(totalPages, 1));
+  const books = await BookModel.find(filter)
+    .sort({ createdAt: -1, _id: -1 })
+    .skip((page - 1) * params.limit)
+    .limit(params.limit);
+
+  return {
+    items: books.map(toBookResponse),
+    pagination: { page, pageSize: params.limit, total, totalPages },
+  };
 }
 
 export async function getBook(id: string): Promise<Book> {

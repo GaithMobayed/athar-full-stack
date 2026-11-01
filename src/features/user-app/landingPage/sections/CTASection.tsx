@@ -9,6 +9,10 @@ import {
   type BeneficiaryItem,
 } from "../components/CTAComponents";
 import CallToActionsButtons from "../components/CallToActionsButtons";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+} from "../components/ScrollReveal";
 
 const beneficiaries: BeneficiaryItem[] = [
   {
@@ -71,36 +75,49 @@ export default function CTASection() {
             <IslamicPattern id="pattern-cta" />
           </div>
 
-          <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 text-sm font-semibold text-brand-strong bg-surface border border-brand-border rounded-full shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand" />
-              أثرٌ يمتدّ
-            </span>
+          <ScrollReveal stagger className="relative z-10">
+            <ScrollRevealItem>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 text-sm font-semibold text-brand-strong bg-surface border border-brand-border rounded-full shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                أثرٌ يمتدّ
+              </span>
+            </ScrollRevealItem>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink leading-[1.6] mb-6 max-w-3xl mx-auto">
-              نؤمن أنّ قيمة العمل التعليمي لا تُقاس بعدد صفحاته، بل{" "}
-              <Highlight>بعظيم أثره ونفعه</Highlight>.
-            </h2>
+            <ScrollRevealItem>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink leading-[1.6] mb-6 max-w-3xl mx-auto">
+                نؤمن أنّ قيمة العمل التعليمي لا تُقاس بعدد صفحاته، بل{" "}
+                <Highlight>بعظيم أثره ونفعه</Highlight>.
+              </h2>
+            </ScrollRevealItem>
 
-            <p className="text-body text-base sm:text-lg leading-loose max-w-2xl mx-auto mb-10">
-              نسعى إلى بناء تجربة تعليمية يستفيد منها{" "}
-              <span className="text-ink font-bold">الطالب</span>، ويجد
-              فيها <span className="text-ink font-bold">المدرّس</span>{" "}
-              عونًا له، وتجد فيها{" "}
-              <span className="text-ink font-bold">
-                المؤسسات التعليمية
-              </span>{" "}
-              مواد تساعدها على تطوير عملها.
-            </p>
+            <ScrollRevealItem>
+              <p className="text-body text-base sm:text-lg leading-loose max-w-2xl mx-auto mb-10">
+                نسعى إلى بناء تجربة تعليمية يستفيد منها{" "}
+                <span className="text-ink font-bold">الطالب</span>، ويجد
+                فيها <span className="text-ink font-bold">المدرّس</span>{" "}
+                عونًا له، وتجد فيها{" "}
+                <span className="text-ink font-bold">
+                  المؤسسات التعليمية
+                </span>{" "}
+                مواد تساعدها على تطوير عملها.
+              </p>
+            </ScrollRevealItem>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 max-w-3xl mx-auto">
+            <ScrollReveal
+              stagger
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 max-w-3xl mx-auto"
+            >
               {beneficiaries.map((b) => (
-                <BeneficiaryCard key={b.title} item={b} />
+                <ScrollRevealItem key={b.title}>
+                  <BeneficiaryCard item={b} />
+                </ScrollRevealItem>
               ))}
-            </div>
+            </ScrollReveal>
 
-            <CallToActionsButtons></CallToActionsButtons>
-          </div>
+            <ScrollRevealItem>
+              <CallToActionsButtons />
+            </ScrollRevealItem>
+          </ScrollReveal>
         </div>
       </div>
     </SectionContainer>

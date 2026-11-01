@@ -1,9 +1,10 @@
 import http from "@/lib/http/client";
 import type { Book, BookWriteInput } from "@@/lib/types/book";
+import type { PaginatedResult } from "@@/lib/types/pagination";
 
 interface BooksResponse {
   success: boolean;
-  data: { books: Book[] };
+  data: { books: Book[]; pagination: PaginatedResult<Book>["pagination"] };
 }
 
 interface BookResponse {
@@ -28,8 +29,11 @@ function toFormData(input: BookWriteInput): FormData {
 }
 
 export const booksApi = {
-  listAdmin: () =>
-    http.get<BooksResponse>("/admin/books").then((response) => response.data),
+  listAdmin: (params: { page: number; limit: number; search: string }) =>
+    http.get<BooksResponse>("/admin/books", { params }).then((response) => ({
+      items: response.data.data.books,
+      pagination: response.data.data.pagination,
+    })),
   create: (input: BookWriteInput) =>
     http
       .post<BookResponse>("/admin/books", toFormData(input), {

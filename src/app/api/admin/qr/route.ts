@@ -1,13 +1,18 @@
 import { withAuth } from "@server/auth/withAuth";
 import { badRequest, created, ok, serverError } from "@server/api/response";
+import { parsePaginationParams } from "@server/api/pagination";
 import { createQrCode, listQrCodes, QrServiceError } from "@server/qr/service";
 import { qrCreateSchema } from "@@/lib/validations/qr";
 
 export const dynamic = "force-dynamic";
 
-export const GET = withAuth(async () => {
+export const GET = withAuth(async (request) => {
+  const pagination = parsePaginationParams(request.nextUrl.searchParams, 10);
+  if (typeof pagination === "string") return badRequest(pagination);
+
   try {
-    return ok({ qrCodes: await listQrCodes() });
+    const result = await listQrCodes(pagination);
+    return ok({ qrCodes: result.items, pagination: result.pagination });
   } catch (error) {
     console.error("[qr] GET /api/admin/qr", error);
     return serverError("تعذّر تحميل رموز QR.");

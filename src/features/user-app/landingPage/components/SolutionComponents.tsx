@@ -12,10 +12,10 @@ export function PillarCard({ pillar }: { pillar: PillarItem }) {
     <div className="group relative">
       <div
         aria-hidden
-        className="absolute inset-0 translate-x-0 translate-y-0 group-hover:translate-x-2 group-hover:translate-y-2 rounded-[28px] border-2 border-brand-border opacity-0 group-hover:opacity-100 transition-all duration-300"
+        className="absolute inset-0 translate-x-0 translate-y-0 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:translate-x-2 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:translate-y-2 max-lg:group-data-[in-view=true]/reveal:translate-x-2 max-lg:group-data-[in-view=true]/reveal:translate-y-2 rounded-[28px] border-2 border-brand-border opacity-0 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:opacity-100 max-lg:group-data-[in-view=true]/reveal:opacity-100 transition-all duration-300"
       />
-      <div className="relative h-full bg-brand-surface group-hover:bg-surface rounded-[28px] p-8 border border-brand-border group-hover:border-brand shadow-card group-hover:-translate-y-1 transition-all duration-300 flex flex-col items-start text-right">
-        <div className="w-14 h-14 rounded-2xl bg-surface group-hover:bg-brand-subtle shadow-sm border border-brand-border flex items-center justify-center mb-6 transition-colors">
+      <div className="relative h-full bg-brand-surface [@media(hover:hover)_and_(min-width:64rem)]:group-hover:bg-surface max-lg:group-data-[in-view=true]/reveal:bg-surface rounded-[28px] p-8 border border-brand-border [@media(hover:hover)_and_(min-width:64rem)]:group-hover:border-brand max-lg:group-data-[in-view=true]/reveal:border-brand shadow-card [@media(hover:hover)_and_(min-width:64rem)]:group-hover:-translate-y-1 max-lg:group-data-[in-view=true]/reveal:-translate-y-1 transition-all duration-300 flex flex-col items-start text-right">
+        <div className="w-14 h-14 rounded-2xl bg-surface [@media(hover:hover)_and_(min-width:64rem)]:group-hover:bg-brand-subtle max-lg:group-data-[in-view=true]/reveal:bg-brand-subtle shadow-sm border border-brand-border flex items-center justify-center mb-6 transition-colors">
           <svg
             aria-hidden
             className="w-7 h-7 text-brand"
@@ -27,7 +27,7 @@ export function PillarCard({ pillar }: { pillar: PillarItem }) {
             {pillar.icon}
           </svg>
         </div>
-        <h3 className="text-xl font-bold text-ink mb-3 group-hover:text-brand transition-colors">
+        <h3 className="text-xl font-bold text-ink mb-3 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:text-brand max-lg:group-data-[in-view=true]/reveal:text-brand transition-colors">
           {pillar.title}
         </h3>
         <p className="text-body text-[15px] leading-loose">{pillar.desc}</p>

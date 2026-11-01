@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartNoAxesColumn, LogOut, QrCode, User, Users } from "lucide-react";
+import { BookOpen, ChartNoAxesColumn, Globe, LogOut, QrCode, User, Users } from "lucide-react";
 import Button from "@@/components/ui/button";
+import logo from "@@/assests/logo.svg";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useLogout } from "@/user-app/auth/hooks/useLogout";
 
@@ -29,9 +31,19 @@ export default function Sidebar() {
 
   return (
     <aside className="flex w-full shrink-0 flex-col border-b border-line bg-surface lg:h-full lg:w-64 lg:border-b-0 lg:border-l">
-      <div className="flex h-16 shrink-0 items-center border-b border-line px-6">
-        <span className="text-2xl font-bold text-brand-strong">أثر</span>
-        <span className="mr-2 text-xs text-muted">لوحة التحكم</span>
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-6">
+        <div className="flex items-center gap-2">
+          <Image src={logo} alt="شعار أثر" width={60} height={40} />
+          <span className="text-xs text-muted">لوحة التحكم</span>
+        </div>
+        <Link
+          href="/"
+          aria-label="العودة إلى الموقع"
+          className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+        >
+          <Globe aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+          <span className="hidden sm:inline">الموقع</span>
+        </Link>
       </div>
 
       <nav

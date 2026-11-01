@@ -1,5 +1,9 @@
+"use client";
+
 import Image from "next/image";
-import { BookOpen, Download } from "lucide-react";
+import { ArrowLeft, BookOpen, Download } from "lucide-react";
+import { motion } from "motion/react";
+import { cardHover } from "@/lib/motion/variants";
 
 interface BookCoverProps {
   title: string;
@@ -19,9 +23,9 @@ export function BookCover({
   className = "",
 }: BookCoverProps) {
   return (
-    <div
+    <span
       className={[
-        "relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg border border-line",
+        "relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg border border-line",
         coverImage ? "bg-canvas" : "bg-brand-surface",
         className,
       ].join(" ")}
@@ -36,19 +40,19 @@ export function BookCover({
           className="object-cover"
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-5 py-6 text-center">
+        <span className="flex h-full w-full flex-col items-center justify-center gap-3 px-3 py-4 text-center">
           <BookOpen
             aria-hidden="true"
-            className="h-8 w-8 text-brand"
+            className="h-7 w-7 text-brand"
             strokeWidth={1.5}
           />
-          <span className="line-clamp-3 text-base font-bold leading-relaxed text-brand-strong">
+          <span className="line-clamp-3 text-sm font-bold leading-relaxed text-brand-strong">
             {title}
           </span>
           <span className="text-xs font-medium text-muted">أثَر</span>
-        </div>
+        </span>
       )}
-    </div>
+    </span>
   );
 }
 
@@ -60,34 +64,44 @@ export default function BookCard({
   onClick,
 }: BookCardProps) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={`عرض تفاصيل كتاب ${title}`}
+    <motion.article
+      {...cardHover}
       className={[
-        "group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-3 text-right shadow-card",
-        "transition-colors duration-150 hover:border-brand-border",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
+        "group flex h-full w-full flex-col rounded-xl border border-line bg-surface p-1.5 text-right shadow-card",
+        "transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-brand-border [@media(hover:hover)]:hover:shadow-raised",
       ].join(" ")}
     >
-      <BookCover
-        title={title}
-        coverImage={coverImage}
-        className="w-full"
-      />
-      <span className="mt-3 line-clamp-2 min-h-12 text-base font-bold leading-relaxed text-ink">
-        {title}
-      </span>
-      <span className="mt-1 line-clamp-1 text-sm text-muted">{author}</span>
-      {typeof downloadCount === "number" && (
-        <span className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
-          <Download aria-hidden="true" className="h-3 w-3" />
-          {downloadCount.toLocaleString("ar")}
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={`عرض تفاصيل كتاب ${title}`}
+        className="w-full rounded-lg text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+      >
+        <BookCover title={title} coverImage={coverImage} className="w-full" />
+        <span className="mt-2 block min-h-9 line-clamp-2 text-sm font-bold leading-snug text-ink">
+          {title}
         </span>
-      )}
-      <span className="mt-3 text-sm font-medium text-brand-strong group-hover:text-brand">
-        عرض التفاصيل
-      </span>
-    </button>
+        <span className="mt-0.5 block line-clamp-1 text-[11px] text-muted">
+          {author}
+        </span>
+      </button>
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-2">
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={`عرض تفاصيل كتاب ${title}`}
+          className="inline-flex items-center gap-1 rounded-lg bg-brand-subtle px-2 py-1 text-xs font-semibold text-brand-strong transition-colors hover:bg-brand-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+        >
+          التفاصيل
+          <ArrowLeft aria-hidden="true" className="h-3 w-3" />
+        </button>
+        {typeof downloadCount === "number" && (
+          <span className="inline-flex items-center gap-1 text-[10px] text-muted">
+            <Download aria-hidden="true" className="h-3 w-3" />
+            {downloadCount.toLocaleString("ar")}
+          </span>
+        )}
+      </div>
+    </motion.article>
   );
 }

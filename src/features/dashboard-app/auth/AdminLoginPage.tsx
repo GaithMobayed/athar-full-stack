@@ -1,19 +1,26 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
+import IslamicBackground from "@@/components/ui/IslamicBackground";
 import logo from "@@/assests/logo.svg";
+import { fadeUp } from "@/lib/motion/variants";
 import AdminLoginForm from "./components/AdminLoginForm";
 
 export default function AdminLoginPage() {
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-canvas px-4 py-12"
+      className="relative isolate min-h-screen flex items-center justify-center overflow-hidden bg-brand-surface px-4 py-12"
       dir="rtl"
     >
-      <div
-        aria-hidden
-        className="fixed inset-0 bg-linear-to-br from-brand-subtle via-canvas to-slate-100 pointer-events-none"
-      />
+      <IslamicBackground patternId="pattern-dashboard-login" />
 
-      <div className="relative z-10 w-full max-w-md">
+      <motion.div
+        variants={fadeUp}
+        initial="initial"
+        animate="animate"
+        className="relative z-10 w-full max-w-md"
+      >
         <div className="bg-surface rounded-2xl shadow-raised border border-line p-8 sm:p-10">
           <div className="flex flex-col items-center gap-3 mb-8">
             <Image src={logo} alt="شعار أثَر" height={52} priority />
@@ -39,7 +46,7 @@ export default function AdminLoginPage() {
         <p className="mt-6 text-center text-xs text-muted">
           هذه المنطقة مخصصة للمشرفين المعتمدين فقط
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

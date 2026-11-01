@@ -5,11 +5,10 @@ import { adminApi, CreateAdminInput } from "../api/adminApi";
 
 export const ADMINS_QUERY_KEY = ["admin", "users"] as const;
 
-export function useAdmins() {
+export function useAdmins(page: number, search: string) {
   return useQuery({
-    queryKey: ADMINS_QUERY_KEY,
-    queryFn:  () => adminApi.listAdmins(),
-    select:   (res) => res.data.users,
+    queryKey: [...ADMINS_QUERY_KEY, page, search],
+    queryFn: () => adminApi.listAdmins({ page, limit: 10, search }),
     staleTime: 2 * 60 * 1000,
   });
 }

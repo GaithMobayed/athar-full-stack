@@ -17,10 +17,10 @@ export function ProblemCard({ item }: { item: ProblemItem }) {
     <div className="group relative">
       <div
         aria-hidden
-        className={`absolute -inset-3 rounded-[32px] ${item.glow} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+        className={`absolute -inset-3 rounded-[32px] ${item.glow} blur-2xl opacity-0 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:opacity-100 max-lg:group-data-[in-view=true]/reveal:opacity-100 transition-opacity duration-300`}
       />
       <div
-        className={`relative h-full bg-white/90 backdrop-blur-sm rounded-[28px] p-7 border ${item.border} shadow-lg shadow-cyan-900/5 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300 text-right`}
+        className={`relative h-full bg-white/90 backdrop-blur-sm rounded-[28px] p-7 border ${item.border} shadow-lg shadow-cyan-900/5 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:shadow-xl [@media(hover:hover)_and_(min-width:64rem)]:group-hover:-translate-y-1 max-lg:group-data-[in-view=true]/reveal:shadow-xl max-lg:group-data-[in-view=true]/reveal:-translate-y-1 transition-all duration-300 text-right`}
       >
         <div className={`w-14 h-14 rounded-2xl ${item.iconBg} flex items-center justify-center mb-5`}>
           <svg

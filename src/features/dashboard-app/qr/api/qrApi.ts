@@ -1,9 +1,18 @@
 import http from "@/lib/http/client";
 import type { QrCode, QrCodeCreateInput, QrCodeUpdateInput } from "@@/lib/types/qr";
+import type { PaginatedResult } from "@@/lib/types/pagination";
 
 interface QrListResponse {
   success: boolean;
-  data: { qrCodes: QrCode[] };
+  data: {
+    qrCodes: QrCode[];
+    pagination: PaginatedResult<QrCode>["pagination"];
+  };
+}
+
+export interface QrCodesPage {
+  items: QrCode[];
+  pagination: PaginatedResult<QrCode>["pagination"];
 }
 
 interface QrSingleResponse {
@@ -12,8 +21,11 @@ interface QrSingleResponse {
 }
 
 export const qrApi = {
-  list: () =>
-    http.get<QrListResponse>("/admin/qr").then((r) => r.data.data.qrCodes),
+  list: (params: { page: number; limit: number; search: string }) =>
+    http.get<QrListResponse>("/admin/qr", { params }).then((r) => ({
+      items: r.data.data.qrCodes,
+      pagination: r.data.data.pagination,
+    })),
 
   create: (input: QrCodeCreateInput) =>
     http.post<QrSingleResponse>("/admin/qr", input).then((r) => r.data.data.qrCode),

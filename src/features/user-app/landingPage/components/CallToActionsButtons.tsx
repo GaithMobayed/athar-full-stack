@@ -12,7 +12,7 @@ export default function CallToActionsButtons() {
       <Button variant="primary" onClick={moveToGallery}>
         <span className="flex items-center gap-2">
           تصفّح المناهج
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+          <ArrowLeft className="w-4 h-4 transition-transform [@media(hover:hover)_and_(min-width:64rem)]:group-hover:-translate-x-1" />
         </span>
       </Button>
 

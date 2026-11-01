@@ -11,6 +11,10 @@ import {
   GoalBanner,
   type PillarItem,
 } from "../components/SolutionComponents";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+} from "../components/ScrollReveal";
 
 const solutionPillars: PillarItem[] = [
   {
@@ -61,23 +65,32 @@ export default function SolutionSection() {
       <FadedPattern id="pattern-solution" side="right" />
 
       <div className="relative z-10">
-        <SectionHeader
-          badge="رؤيتنا في الحل"
-          title={
-            <>
-              كيف يقدّم <Highlight>أثَر</Highlight> الحل؟
-            </>
-          }
-          desc="نعمل على إعداد مناهج تعليمية متنوعة تجمع بين أصالة المادة العلمية، ووضوح العرض، وجاذبيّة التصميم، من خلال مناهج مختصرة ومنظّمة نسعى من خلالها إلى تحسين تقديم الدروس وتعزيز تفاعل الطلاب."
-        />
+        <ScrollReveal>
+          <SectionHeader
+            badge="رؤيتنا في الحل"
+            title={
+              <>
+                كيف يقدّم <Highlight>أثَر</Highlight> الحل؟
+              </>
+            }
+            desc="نعمل على إعداد مناهج تعليمية متنوعة تجمع بين أصالة المادة العلمية، ووضوح العرض، وجاذبيّة التصميم، من خلال مناهج مختصرة ومنظّمة نسعى من خلالها إلى تحسين تقديم الدروس وتعزيز تفاعل الطلاب."
+          />
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <ScrollReveal
+          stagger
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+        >
           {solutionPillars.map((pillar) => (
-            <PillarCard key={pillar.id} pillar={pillar} />
+            <ScrollRevealItem key={pillar.id}>
+              <PillarCard pillar={pillar} />
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <GoalBanner />
+        <ScrollReveal>
+          <GoalBanner />
+        </ScrollReveal>
       </div>
     </SectionContainer>
   );

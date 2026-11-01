@@ -1,14 +1,19 @@
 import { withAuth } from "@server/auth/withAuth";
 import { badRequest, created, ok } from "@server/api/response";
+import { parsePaginationParams } from "@server/api/pagination";
 import { bookErrorResponse } from "@server/books/http";
 import { parseBookFormData } from "@server/books/request";
 import { createBook, listBooks } from "@server/books/service";
 
 export const dynamic = "force-dynamic";
 
-export const GET = withAuth(async () => {
+export const GET = withAuth(async (request) => {
+  const pagination = parsePaginationParams(request.nextUrl.searchParams, 12);
+  if (typeof pagination === "string") return badRequest(pagination);
+
   try {
-    return ok({ books: await listBooks() });
+    const result = await listBooks(pagination);
+    return ok({ books: result.items, pagination: result.pagination });
   } catch (error) {
     return bookErrorResponse(error, "GET /api/admin/books");
   }

@@ -4,10 +4,10 @@ import { qrApi } from "../api/qrApi";
 
 const QR_KEY = ["admin", "qr-codes"] as const;
 
-export function useQrCodes() {
+export function useQrCodes(page: number, search: string) {
   return useQuery({
-    queryKey: QR_KEY,
-    queryFn: qrApi.list,
+    queryKey: [...QR_KEY, page, search],
+    queryFn: () => qrApi.list({ page, limit: 10, search }),
   });
 }
 

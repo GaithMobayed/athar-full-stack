@@ -2,13 +2,18 @@ import Image from "next/image";
 import SectionContainer from "@@/components/ui/sectionContainer";
 import heroImage from "@@/assests/images/hero/quaran-halaqa.webp";
 import logo from "@@/assests/logo.svg";
-import { Underline, IslamicPattern } from "../components/sectionParts";
+import IslamicBackground from "@@/components/ui/IslamicBackground";
+import { Underline } from "../components/sectionParts";
 import {
   FloatingBadge,
   BookIcon,
   MosqueIcon,
 } from "../components/HeroComponents";
 import CallToActionsButtons from "../components/CallToActionsButtons";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+} from "../components/ScrollReveal";
 
 export default function HeroSection() {
   return (
@@ -16,56 +21,52 @@ export default function HeroSection() {
       id="hero"
       className="bg-brand-surface relative overflow-hidden min-h-[calc(100vh-80px)] flex items-center py-12 lg:py-16"
     >
-      <div
-        aria-hidden
-        className="absolute -top-24 -right-24 w-105 h-105 rounded-full bg-brand-subtle/60 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-32 left-10 w-90 h-90 rounded-full bg-brand-subtle/40 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-y-0 right-0 w-full lg:w-[65%] pointer-events-none z-0
-                   mask-[linear-gradient(to_left,black_35%,transparent_100%)]
-                   [-webkit-mask-image:linear-gradient(to_left,black_35%,transparent_100%)]"
-      >
-        <IslamicPattern id="pattern-hero" />
-      </div>
+      <IslamicBackground patternId="pattern-hero" />
 
       <div
         dir="rtl"
         className="container mx-auto px-6 relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-12 lg:gap-16"
       >
-        <div className="md:col-span-7 flex flex-col items-start text-right gap-6">
-          <Image
-            alt="شعار أثَر"
-            className="w-full max-w-35 sm:max-w-40 h-auto object-contain"
-            priority
-            src={logo}
-          />
+        <ScrollReveal
+          stagger
+          className="md:col-span-7 flex flex-col items-start text-right gap-6"
+        >
+          <ScrollRevealItem>
+            <Image
+              alt="شعار أثَر"
+              className="w-full max-w-35 sm:max-w-40 h-auto object-contain"
+              priority
+              src={logo}
+            />
+          </ScrollRevealItem>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[3.4rem] font-extrabold text-ink leading-[1.35]">
-            تيسير العلوم الشرعية
-            <br />
-            وتقريبها{" "}
-            <span className="relative inline-block text-brand">
-              للمجتمع
-              <Underline />
-            </span>
-          </h1>
+          <ScrollRevealItem>
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.4rem] font-extrabold text-ink leading-[1.35]">
+              تيسير العلوم الشرعية
+              <br />
+              وتقريبها{" "}
+              <span className="relative inline-block text-brand">
+                للمجتمع
+                <Underline />
+              </span>
+            </h1>
+          </ScrollRevealItem>
 
-          <p className="text-body text-base sm:text-lg lg:text-xl leading-loose max-w-xl">
-            فريق عمل خيري يسعى إلى تيسير العلوم الشرعية وتقريبها إلى مختلف فئات
-            المجتمع، من خلال إعداد المناهج والملفات العلمية والفكرية والتزكوية،
-            وتطوير الوسائل التعليمية التي تعين المساجد على أداء رسالتها في
-            التعليم والتربية.
-          </p>
+          <ScrollRevealItem>
+            <p className="text-body text-base sm:text-lg lg:text-xl leading-loose max-w-xl">
+              فريق عمل خيري يسعى إلى تيسير العلوم الشرعية وتقريبها إلى مختلف فئات
+              المجتمع، من خلال إعداد المناهج والملفات العلمية والفكرية والتزكوية،
+              وتطوير الوسائل التعليمية التي تعين المساجد على أداء رسالتها في
+              التعليم والتربية.
+            </p>
+          </ScrollRevealItem>
 
-          <CallToActionsButtons></CallToActionsButtons>
-        </div>
+          <ScrollRevealItem>
+            <CallToActionsButtons />
+          </ScrollRevealItem>
+        </ScrollReveal>
 
-        <div className="md:col-span-5 flex justify-center">
+        <ScrollReveal className="md:col-span-5 flex justify-center">
           <div className="relative w-full max-w-md">
             <div
               aria-hidden
@@ -96,7 +97,7 @@ export default function HeroSection() {
               label="وسائل تعليمية للمساجد"
             />
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </SectionContainer>
   );

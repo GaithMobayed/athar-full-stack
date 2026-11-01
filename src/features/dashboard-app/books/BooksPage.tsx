@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import Alert from "@@/components/ui/alert";
+import Button from "@@/components/ui/button";
 import BooksEmptyState from "@@/components/books/BooksEmptyState";
 import BooksGrid from "@@/components/books/BooksGrid";
-import BooksSearch from "@@/components/books/BooksSearch";
+import BookCardSkeleton from "@@/components/books/BookCardSkeleton";
+import PageHeader from "@@/components/ui/pageHeader";
 import type { Book, BookWriteInput } from "@@/lib/types/book";
 import { getErrorMessage } from "@/lib/getErrorMessage";
-import BooksPageHeader from "./components/BooksPageHeader";
+import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import BookDetailsDialog from "./components/BookDetailsDialog";
 import CreateBookDialog from "./components/CreateBookDialog";
 import {
@@ -18,20 +20,17 @@ import {
 } from "./hooks/useBooks";
 
 export default function BooksPage() {
-  const booksQuery = useAdminBooks();
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
+  const booksQuery = useAdminBooks(debouncedSearch);
   const createBook = useCreateBook();
   const updateBook = useUpdateBook();
   const deleteBook = useDeleteBook();
-  const [search, setSearch] = useState("");
   const [formBook, setFormBook] = useState<Book | null | undefined>(undefined);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [actionError, setActionError] = useState("");
-  const books = booksQuery.data ?? [];
-  const filteredBooks = books.filter((book) =>
-    book.title
-      .toLocaleLowerCase("ar")
-      .includes(search.trim().toLocaleLowerCase("ar")),
-  );
+  const books = booksQuery.data?.pages.flatMap((page) => page.items) ?? [];
+  const totalBooks = booksQuery.data?.pages[0]?.pagination.total ?? 0;
 
   const handleSaveBook = async (values: BookWriteInput) => {
     if (formBook) {
@@ -55,28 +54,52 @@ export default function BooksPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-7">
-      <BooksPageHeader onAddBook={() => setFormBook(null)} />
+      <PageHeader
+        title="مكتبة الكتب"
+        description="استعرض الكتب وأدر ملفاتها ومعلوماتها."
+        search={search}
+        onSearchChange={setSearch}
+        searchLabel="ابحث باسم الكتاب"
+        searchPlaceholder="اكتب اسم الكتاب..."
+        resultCount={totalBooks}
+        actions={
+          <Button
+            type="button"
+            size="md"
+            onClick={() => setFormBook(null)}
+            className="w-full sm:w-auto"
+          >
+            <span aria-hidden="true">+</span>
+            إضافة كتاب جديد
+          </Button>
+        }
+      />
       {actionError && <Alert type="error" message={actionError} />}
       {booksQuery.isError && (
         <Alert type="error" message={getErrorMessage(booksQuery.error)} />
       )}
       {booksQuery.isLoading ? (
-        <p className="py-12 text-center text-sm text-muted" role="status">
-          جارٍ تحميل الكتب…
-        </p>
+        <div
+          role="status"
+          aria-label="جارٍ تحميل الكتب"
+          className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8"
+        >
+          {Array.from({ length: 12 }).map((_, i) => (
+            <BookCardSkeleton key={i} />
+          ))}
+        </div>
       ) : (
         <>
-          <BooksSearch
-            count={filteredBooks.length}
-            search={search}
-            onSearchChange={setSearch}
-            label="ابحث باسم الكتاب"
-          />
-
-          {filteredBooks.length > 0 ? (
-            <BooksGrid books={filteredBooks} onSelectBook={setSelectedBook} />
+          {books.length > 0 ? (
+            <BooksGrid
+              books={books}
+              onSelectBook={setSelectedBook}
+              hasMore={Boolean(booksQuery.hasNextPage)}
+              isLoadingMore={booksQuery.isFetchingNextPage}
+              onLoadMore={() => void booksQuery.fetchNextPage()}
+            />
           ) : (
-            <BooksEmptyState hasBooks={books.length > 0} />
+            <BooksEmptyState hasBooks={totalBooks > 0} />
           )}
         </>
       )}

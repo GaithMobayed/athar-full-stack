@@ -1,9 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import Navbar from "@@/components/Navbar";
 import Footer from "@@/components/Footer";
 import AuthEntryControl from "@@/components/auth/AuthEntryControl";
+import { staggerContainer, staggerItem } from "@/lib/motion/variants";
 
 const navLinks = [
   { label: "الرئيسية", href: "/#hero" },
@@ -25,18 +27,23 @@ export default function UserLayout({
     <>
       <Navbar>
         {!isBooksPage && (
-          <ul className="hidden text-sm font-medium md:flex md:items-center md:gap-6">
+          <motion.ul
+            variants={staggerContainer}
+            initial="initial"
+            animate="animate"
+            className="hidden text-sm font-medium md:flex md:items-center md:gap-6"
+          >
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <motion.li key={link.href} variants={staggerItem}>
                 <a
                   href={link.href}
-                  className="hover:text-[var(--color-athar-hover)] transition-colors"
+                  className="text-body transition-colors hover:text-brand-strong"
                 >
                   {link.label}
                 </a>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         )}
         <AuthEntryControl />
       </Navbar>

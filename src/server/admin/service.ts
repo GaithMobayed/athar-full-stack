@@ -3,6 +3,8 @@ import type {
   CreateAdminInput,
   UpdateProfileInput,
 } from "@/lib/validations/auth";
+import type { PaginatedResult } from "@@/lib/types/pagination";
+import type { PaginationParams } from "@server/api/pagination";
 import { connectToDatabase } from "../db/mongoose";
 import User from "../models/User";
 
@@ -34,13 +36,34 @@ function toAdminUser(user: {
   };
 }
 
-export async function listAdmins(): Promise<AdminUserRecord[]> {
+export async function listAdmins(
+  params: PaginationParams,
+): Promise<PaginatedResult<AdminUserRecord>> {
   await connectToDatabase();
-  const admins = await User.find({ role: "admin" })
+  const search = params.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const filter = search
+    ? {
+        role: "admin" as const,
+        $or: [
+          { name: new RegExp(search, "i") },
+          { email: new RegExp(search, "i") },
+        ],
+      }
+    : { role: "admin" as const };
+  const total = await User.countDocuments(filter);
+  const totalPages = Math.ceil(total / params.limit);
+  const page = Math.min(params.page, Math.max(totalPages, 1));
+  const admins = await User.find(filter)
     .select("-password -refreshTokens")
+    .sort({ createdAt: -1, _id: -1 })
+    .skip((page - 1) * params.limit)
+    .limit(params.limit)
     .lean();
 
-  return admins.map((admin) => toAdminUser(admin));
+  return {
+    items: admins.map((admin) => toAdminUser(admin)),
+    pagination: { page, pageSize: params.limit, total, totalPages },
+  };
 }
 
 export async function createAdmin(

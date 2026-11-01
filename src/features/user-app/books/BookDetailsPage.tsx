@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Download, LogIn } from "lucide-react";
+import { motion } from "motion/react";
 import Alert from "@@/components/ui/alert";
+import Button from "@@/components/ui/button";
+import Skeleton from "@@/components/ui/skeleton";
 import { BookCover } from "@@/components/BookCard";
 import { downloadBookPdf } from "@/lib/downloadBook";
 import { getErrorMessage } from "@/lib/getErrorMessage";
 import { useAuthStore } from "@/lib/store/authStore";
+import { fadeUp } from "@/lib/motion/variants";
 import { usePublicBook } from "./hooks/useBooks";
 
 export default function BookDetailsPage({ bookId }: { bookId: string }) {
@@ -42,9 +46,25 @@ export default function BookDetailsPage({ bookId }: { bookId: string }) {
         </Link>
 
         {bookQuery.isPending ? (
-          <p className="py-16 text-center text-sm text-muted" role="status">
-            جارٍ تحميل بيانات الكتاب…
-          </p>
+          <div
+            role="status"
+            aria-label="جارٍ تحميل بيانات الكتاب"
+            className="mt-7 grid gap-8 rounded-2xl border border-line bg-surface p-5 shadow-card sm:grid-cols-[220px_1fr] sm:p-8"
+          >
+            <Skeleton className="mx-auto aspect-[3/4] w-44 rounded-xl sm:w-full" />
+            <div className="space-y-4">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-5 w-1/3" />
+              <Skeleton className="h-20 w-full" />
+              <div className="grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+              </div>
+              <Skeleton className="h-12 w-40 rounded-xl" />
+            </div>
+          </div>
         ) : bookQuery.isError ? (
           <Alert
             type="error"
@@ -52,7 +72,12 @@ export default function BookDetailsPage({ bookId }: { bookId: string }) {
             className="mt-7"
           />
         ) : book ? (
-          <section className="mt-7 grid gap-8 rounded-2xl border border-line bg-surface p-5 shadow-card sm:grid-cols-[220px_1fr] sm:p-8">
+          <motion.section
+            variants={fadeUp}
+            initial="initial"
+            animate="animate"
+            className="mt-7 grid gap-8 rounded-2xl border border-line bg-surface p-5 shadow-card sm:grid-cols-[220px_1fr] sm:p-8"
+          >
             <BookCover
               title={book.title}
               coverImage={book.coverUrl ?? undefined}
@@ -100,15 +125,21 @@ export default function BookDetailsPage({ bookId }: { bookId: string }) {
 
               {status === "authenticated" ? (
                 <>
-                  <button
+                  <Button
                     type="button"
+                    variant="primary"
+                    size="md"
                     onClick={handleDownload}
-                    disabled={isDownloading}
-                    className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    loading={isDownloading}
+                    className="mt-7"
                   >
-                    <Download aria-hidden="true" className="h-5 w-5" />
-                    {isDownloading ? "جارٍ التحضير للتحميل…" : "تحميل الكتاب PDF"}
-                  </button>
+                    {!isDownloading && (
+                      <Download aria-hidden="true" className="h-5 w-5" />
+                    )}
+                    {isDownloading
+                      ? "جارٍ التحضير للتحميل…"
+                      : "تحميل الكتاب PDF"}
+                  </Button>
                   {downloadError && (
                     <Alert
                       type="error"
@@ -120,14 +151,14 @@ export default function BookDetailsPage({ bookId }: { bookId: string }) {
               ) : status === "guest" ? (
                 <Link
                   href="/login"
-                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-2.5 text-base font-medium text-white shadow-sm transition-all duration-200 hover:bg-brand-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                 >
                   <LogIn aria-hidden="true" className="h-5 w-5" />
                   سجّل الدخول لتحميل الكتاب
                 </Link>
               ) : null}
             </div>
-          </section>
+          </motion.section>
         ) : null}
       </article>
     </main>

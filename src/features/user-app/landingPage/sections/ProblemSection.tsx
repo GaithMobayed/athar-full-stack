@@ -11,6 +11,10 @@ import {
   ImpactBanner,
   type ProblemItem,
 } from "../components/ProblemComponents";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+} from "../components/ScrollReveal";
 
 const problems: ProblemItem[] = [
   {
@@ -19,7 +23,8 @@ const problems: ProblemItem[] = [
     desc: "غياب الأنشطة التفاعلية والوسائل المبتكرة التي تجذب انتباه الطالب أثناء الحلقة.",
     iconColor: "text-rose-500",
     iconBg: "bg-rose-50",
-    border: "border-rose-100 hover:border-rose-300",
+    border:
+      "border-rose-100 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:border-rose-300 max-lg:group-data-[in-view=true]/reveal:border-rose-300",
     glow: "bg-rose-200/40",
     icon: (
       <path
@@ -35,7 +40,8 @@ const problems: ProblemItem[] = [
     desc: "حشو المناهج بتفاصيل فرعية تشتت تركيز الطالب وتشعره بالثقل والملل.",
     iconColor: "text-amber-500",
     iconBg: "bg-amber-50",
-    border: "border-amber-100 hover:border-amber-300",
+    border:
+      "border-amber-100 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:border-amber-300 max-lg:group-data-[in-view=true]/reveal:border-amber-300",
     glow: "bg-amber-200/40",
     icon: (
       <path
@@ -51,7 +57,8 @@ const problems: ProblemItem[] = [
     desc: "حذف مفاهيم أساسية وتزكوية جوهرية للوصول للسرعة على حساب الاستيعاب العميق.",
     iconColor: "text-orange-500",
     iconBg: "bg-orange-50",
-    border: "border-orange-100 hover:border-orange-300",
+    border:
+      "border-orange-100 [@media(hover:hover)_and_(min-width:64rem)]:group-hover:border-orange-300 max-lg:group-data-[in-view=true]/reveal:border-orange-300",
     glow: "bg-orange-200/40",
     icon: (
       <path
@@ -73,24 +80,33 @@ export default function ProblemSection() {
       <FadedPattern id="pattern-problem" side="left" />
 
       <div className="relative z-10">
-        <SectionHeader
-          badge="التحديات الميدانية"
-          title={
-            <>
-              مشاكل المناهج في دورات <Highlight>القرآن الكريم</Highlight>
-            </>
-          }
-          desc="تحديات رئيسة تواجه المسار التعليمي والتزكوي في الحلقة القرآنية"
-          className="max-w-2xl"
-        />
+        <ScrollReveal>
+          <SectionHeader
+            badge="التحديات الميدانية"
+            title={
+              <>
+                مشاكل المناهج في دورات <Highlight>القرآن الكريم</Highlight>
+              </>
+            }
+            desc="تحديات رئيسة تواجه المسار التعليمي والتزكوي في الحلقة القرآنية"
+            className="max-w-2xl"
+          />
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-14">
+        <ScrollReveal
+          stagger
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-14"
+        >
           {problems.map((item) => (
-            <ProblemCard key={item.id} item={item} />
+            <ScrollRevealItem key={item.id}>
+              <ProblemCard item={item} />
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollReveal>
 
-        <ImpactBanner />
+        <ScrollReveal>
+          <ImpactBanner />
+        </ScrollReveal>
       </div>
     </SectionContainer>
   );

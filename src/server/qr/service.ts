@@ -1,8 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { isValidObjectId } from "mongoose";
+import type { PaginatedResult } from "@@/lib/types/pagination";
 import { connectToDatabase } from "@server/db/mongoose";
 import QrCodeModel, { type IQrCode } from "@server/models/QrCode";
 import type { QrCode, QrCodeCreateInput, QrCodeUpdateInput } from "@@/lib/types/qr";
+import type { PaginationParams } from "@server/api/pagination";
 
 
 export class QrServiceError extends Error {
@@ -49,10 +51,30 @@ async function findById(id: string): Promise<IQrCode> {
 }
 
 
-export async function listQrCodes(): Promise<QrCode[]> {
+export async function listQrCodes(
+  params: PaginationParams,
+): Promise<PaginatedResult<QrCode>> {
   await connectToDatabase();
-  const codes = await QrCodeModel.find().sort({ createdAt: -1 });
-  return codes.map(toQrResponse);
+  const search = params.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const filter = search
+    ? {
+        $or: ["label", "slug", "destinationUrl"].map((field) => ({
+          [field]: { $regex: search, $options: "i" },
+        })),
+      }
+    : {};
+  const total = await QrCodeModel.countDocuments(filter);
+  const totalPages = Math.ceil(total / params.limit);
+  const page = Math.min(params.page, Math.max(totalPages, 1));
+  const codes = await QrCodeModel.find(filter)
+    .sort({ createdAt: -1, _id: -1 })
+    .skip((page - 1) * params.limit)
+    .limit(params.limit);
+
+  return {
+    items: codes.map(toQrResponse),
+    pagination: { page, pageSize: params.limit, total, totalPages },
+  };
 }
 
 export async function createQrCode(input: QrCodeCreateInput): Promise<QrCode> {

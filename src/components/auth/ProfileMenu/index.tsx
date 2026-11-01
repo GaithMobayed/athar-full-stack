@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { LayoutDashboard, UserRound } from "lucide-react";
 import Button from "@@/components/ui/button";
 import { useAuthStore } from "@/lib/store/authStore";
 import { useLogout } from "@/user-app/auth/hooks/useLogout";
-
-export function getInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "";
-  const first = words[0][0] ?? "";
-  const second = words[1]?.[0] ?? "";
-  return (first + second).toUpperCase().slice(0, 2);
-}
 
 export default function ProfileMenu() {
   const user = useAuthStore((s) => s.user);
@@ -30,9 +24,9 @@ export default function ProfileMenu() {
     document.addEventListener("mousedown", onPointerDown);
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open]);
-
   if (!user) return null;
-  const initials = getInitials(user.name);
+
+  const isAdmin = user.role === "admin";
 
   return (
     <div ref={containerRef} className="relative">
@@ -49,12 +43,12 @@ export default function ProfileMenu() {
             buttonRef.current?.focus();
           }
         }}
-        className="h-11 w-11 rounded-full bg-brand text-white hover:bg-brand-hover
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover
                    transition-colors focus-visible:outline-none focus-visible:ring-2
                    focus-visible:ring-brand focus-visible:ring-offset-2
-                   flex items-center justify-center text-sm font-bold select-none"
+                   select-none"
       >
-        {initials}
+        <UserRound aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
       </button>
 
       {open && (
@@ -70,6 +64,17 @@ export default function ProfileMenu() {
             </p>
           </div>
           <div className="my-1 h-px bg-line" />
+          {isAdmin && (
+            <Link
+              href="/dashboard/overview"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="mb-1 flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-body transition-colors hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted"
+            >
+              <LayoutDashboard aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              لوحة التحكم
+            </Link>
+          )}
           <Button
             role="menuitem"
             type="button"

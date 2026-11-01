@@ -1,7 +1,9 @@
 import { createAdminSchema } from "@/lib/validations/auth";
 import { withAuth, type AuthedRequest } from "@server/auth/withAuth";
+import { parsePaginationParams } from "@server/api/pagination";
 import { createAdmin, listAdmins } from "@server/admin/service";
 import {
+  badRequest,
   conflict,
   created,
   ok,
@@ -9,9 +11,13 @@ import {
   validationError,
 } from "@server/api/response";
 
-export const GET = withAuth(async () => {
+export const GET = withAuth(async (request) => {
+  const pagination = parsePaginationParams(request.nextUrl.searchParams, 10);
+  if (typeof pagination === "string") return badRequest(pagination);
+
   try {
-    return ok({ users: await listAdmins() });
+    const result = await listAdmins(pagination);
+    return ok({ users: result.items, pagination: result.pagination });
   } catch (error) {
     console.error("[GET /api/admin/users]", error);
     return serverError();

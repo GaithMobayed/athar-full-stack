@@ -2,60 +2,64 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import IslamicBackground from "@@/components/ui/IslamicBackground";
+import PageHeader from "@@/components/ui/pageHeader";
 import Alert from "@@/components/ui/alert";
 import BooksEmptyState from "@@/components/books/BooksEmptyState";
 import BooksGrid from "@@/components/books/BooksGrid";
-import BooksSearch from "@@/components/books/BooksSearch";
+import BookCardSkeleton from "@@/components/books/BookCardSkeleton";
 import { getErrorMessage } from "@/lib/getErrorMessage";
+import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import { usePublicBooks } from "./hooks/useBooks";
 
 export default function BooksPage() {
   const router = useRouter();
-  const booksQuery = usePublicBooks();
   const [search, setSearch] = useState("");
-  const books = booksQuery.data ?? [];
-  const searchValue = search.trim().toLocaleLowerCase("ar");
-  const filteredBooks = books.filter((book) =>
-    [book.title, book.author, book.category].some((value) =>
-      value.toLocaleLowerCase("ar").includes(searchValue),
-    ),
-  );
+  const debouncedSearch = useDebouncedValue(search, 300);
+  const booksQuery = usePublicBooks(debouncedSearch);
+  const books = booksQuery.data?.pages.flatMap((page) => page.items) ?? [];
+  const totalBooks = booksQuery.data?.pages[0]?.pagination.total ?? 0;
 
   return (
-    <main className="min-h-screen bg-canvas px-4 py-10 sm:px-6 lg:py-14">
-      <div className="mx-auto max-w-7xl space-y-7">
-        <header>
-          <p className="text-sm font-semibold text-brand-strong">مكتبة أثَر</p>
-          <h1 className="mt-2 text-3xl font-extrabold text-ink">
-            تصفّح الكتب
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body">
-            اكتشف الكتب والمواد العلمية المتاحة للقراءة والتنزيل.
-          </p>
-        </header>
+    <main className="relative isolate min-h-screen overflow-hidden bg-brand-surface px-4 py-10 sm:px-6 lg:py-14">
+      <IslamicBackground patternId="pattern-user-books" />
+      <div className="relative z-10 mx-auto max-w-7xl space-y-7">
+        <PageHeader
+          title="تصفّح الكتب"
+          description="اكتشف الكتب والمواد العلمية المتاحة للقراءة والتنزيل."
+          search={search}
+          onSearchChange={setSearch}
+          searchLabel="ابحث باسم الكتاب أو المؤلف"
+          searchPlaceholder="اكتب اسم الكتاب أو المؤلف..."
+          resultCount={totalBooks}
+        />
 
         {booksQuery.isError && (
           <Alert type="error" message={getErrorMessage(booksQuery.error)} />
         )}
 
         {booksQuery.isPending ? (
-          <p className="py-12 text-center text-sm text-muted" role="status">
-            جارٍ تحميل الكتب…
-          </p>
+          <div
+            role="status"
+            aria-label="جارٍ تحميل الكتب"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8"
+          >
+            {Array.from({ length: 12 }).map((_, i) => (
+              <BookCardSkeleton key={i} />
+            ))}
+          </div>
         ) : (
           <>
-            <BooksSearch
-              count={filteredBooks.length}
-              search={search}
-              onSearchChange={setSearch}
-            />
-            {filteredBooks.length > 0 ? (
+            {books.length > 0 ? (
               <BooksGrid
-                books={filteredBooks}
+                books={books}
                 onSelectBook={(book) => router.push(`/books/${encodeURIComponent(book.id)}`)}
+                hasMore={Boolean(booksQuery.hasNextPage)}
+                isLoadingMore={booksQuery.isFetchingNextPage}
+                onLoadMore={() => void booksQuery.fetchNextPage()}
               />
             ) : (
-              <BooksEmptyState hasBooks={books.length > 0} />
+              <BooksEmptyState hasBooks={totalBooks > 0} />
             )}
           </>
         )}

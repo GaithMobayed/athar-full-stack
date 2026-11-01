@@ -31,15 +31,15 @@ for the semantic palette (for example, `bg-brand`, `text-ink`, and
 | `brand` | `#007c9e` | Primary actions and key emphasis |
 | `brand-hover` | `#006b87` | Hover state for primary actions |
 | `brand-strong` | `#00566d` | High-contrast brand text and accents |
-| `brand-subtle` | `#e0f4f8` | Selected states, quiet callouts, and highlights |
+| `brand-subtle` | `#d4eef3` | Selected states, quiet callouts, and highlights |
 | `brand-border` | `#b8e4ec` | Borders on brand-tinted surfaces |
-| `brand-surface` | `#f0f9fb` | Alternate section and auth backgrounds |
-| `canvas` | `#f8fafc` | Application/page background |
+| `brand-surface` | `#e6f3f7` | Alternate section and auth backgrounds |
+| `canvas` | `#eef2f6` | Application/page background |
 | `surface` | `#ffffff` | Cards, forms, and raised content |
 | `ink` | `#0f172a` | Headings and primary content |
 | `body` | `#475569` | Body copy and secondary controls |
 | `muted` | `#64748b` | Metadata and placeholder content |
-| `line` | `#e2e8f0` | Neutral dividers and borders |
+| `line` | `#cbd5e1` | Neutral dividers and borders |
 | `danger`, `success`, `warning`, `info` | semantic | Feedback and status only |
 
 Use Tailwind's default spacing scale. Prefer `rounded-lg` for inputs and compact
@@ -73,6 +73,10 @@ shadows, or radii.
   states. Do not communicate status by color alone.
 - Keep transitions short and subtle. Global reduced-motion preferences are
   respected; avoid adding animation without a clear functional purpose.
+  Reusable motion variants (`fadeUp`, `staggerContainer`, `staggerItem`,
+  `cardHover`) live in `src/lib/motion/variants.ts`. The `motion` library
+  (formerly framer-motion) provides entrance, hover, and stagger animations;
+  import from `"motion/react"` in client components.
 
 ## Example
 

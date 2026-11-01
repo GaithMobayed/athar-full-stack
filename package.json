@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx src/server/db/seed.ts"
+    "seed": "tsx src/server/db/seed.ts",
+    "seed:mock": "tsx scripts/seedMockData.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -19,6 +20,7 @@
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "1.58.0",
     "mongoose": "^9.11.2",
+    "motion": "^14.9.0",
     "next": "16.4.0",
     "postcss": "^8.5.30",
     "qrcode": "1.5.4",
