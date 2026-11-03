@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export function middleware(): NextResponse {
+export function proxy(): NextResponse {
   return NextResponse.next();
 }
 

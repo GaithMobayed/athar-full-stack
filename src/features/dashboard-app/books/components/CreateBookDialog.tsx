@@ -207,10 +207,14 @@ export default function CreateBookDialog({
             className="mb-1 block text-sm font-medium text-ink"
           >
             وصف الكتاب
+            <span className="mr-1 text-danger" aria-hidden="true">
+              *
+            </span>
           </label>
           <textarea
             id="book-description"
             rows={4}
+            required
             maxLength={10000}
             placeholder="اكتب نبذة مختصرة عن الكتاب"
             aria-invalid={Boolean(errors.description)}
@@ -238,6 +242,11 @@ export default function CreateBookDialog({
               className="mb-1 block text-sm font-medium text-ink"
             >
               ملف الكتاب (PDF)
+              {isEditing ? null : (
+                <span className="mr-1 text-danger" aria-hidden="true">
+                  *
+                </span>
+              )}
             </label>
             <input
               id="book-pdf"
@@ -264,6 +273,9 @@ export default function CreateBookDialog({
               className="mb-1 block text-sm font-medium text-ink"
             >
               صورة الغلاف
+              <span className="mr-1 text-danger" aria-hidden="true">
+                *
+              </span>
             </label>
             <input
               id="book-cover"
